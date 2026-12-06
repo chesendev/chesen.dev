@@ -1,4 +1,4 @@
-import { About } from "./components/About";
+import { About, Claim } from "./components/About";
 import { CommandPalette } from "./components/CommandPalette";
 import { Contact } from "./components/Contact";
 import { Fx } from "./components/Fx";
@@ -17,6 +17,7 @@ export default function Home() {
         <Nav />
         <main id="top">
           <Hero />
+          <Claim />
           <Work />
           <About />
         </main>

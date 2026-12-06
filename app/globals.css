@@ -4,6 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, text-led personal site without photos; anchored by the live now card beside the hero */
 /* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched transition veil of this personal site */
 /* Hallmark · dismissed 25 · single-sentence display statement set at 30ch inside the claim panel on chesen.dev */
+/* Hallmark · dropped #now · the owner moved the now list into the hero card and removed its nav link */
+/* Hallmark · dropped mehdi osmanoğlu, selected work, about, toolbox, contact · the owner approved new heads: the year-one headline, work, log, stack and say hello */
 @import "tailwindcss";
 @import "./tokens.css";
 @source "../.overlay/app";

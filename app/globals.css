@@ -1,32 +1,36 @@
+/* Hallmark · shape: Manifesto (draw 3d2214) · genre: modern-minimal · theme: Ultraviolet (by request) · redesign: full
+ * hero: Stage · nav: floating pill · footer: statement · imagery: none · signature: the now card beside the hero, numbered in orange · ultraviolet: night, accent retinted orange at hue 52 by request
+ * axes: dark/geometric-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, text-led personal site without photos; anchored by the live now card beside the hero */
+/* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched mode-veil indicator of chesen.dev */
 @import "tailwindcss";
+@import "./tokens.css";
 
-@theme {
-  --color-background: #09090b;
-  --color-foreground: #f4f4f5;
-  --color-accent: #febd11;
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-2: var(--color-rule-2);
+  --color-accent: var(--color-accent);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-focus: var(--color-focus);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
-    Consolas, monospace;
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
+  --font-display: var(--font-display);
 }
 
-/*
- * --accent-rgb feeds canvas + inline alpha effects, so one attribute
- * swap on <html> (overdrive) repaints everything including the signal field.
- */
-:root {
-  --accent-rgb: 254, 189, 17; /* #FEBD11 */
-  --mark-tile: #18181b;
-  --mark-dot: #52525b;
-  --mark-core: var(--color-accent);
-  --mark-ray: var(--color-accent);
-}
-
-/* Konami overdrive — the palette this site was born with. */
+/* Konami overdrive — alternate single-hue accent override. */
 [data-overdrive] {
-  --color-accent: #34d399;
+  --color-accent: var(--color-overdrive);
   --accent-rgb: 52, 211, 153;
 }
 
@@ -78,35 +82,133 @@
   }
 }
 
-html {
-  color-scheme: dark;
-  scroll-behavior: smooth;
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-muted) var(--color-paper);
+    scroll-padding-top: var(--space-3xl);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--color-accent);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 25%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-synthesis: none;
+    letter-spacing: var(--tracking-display);
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  *:not(.keep-motion),
+  *:not(.keep-motion)::before,
+  *:not(.keep-motion)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+.site-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
 }
 
-::selection {
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-lg);
+  font: 500 var(--text-sm) / 1 var(--font-display);
+  text-transform: lowercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
   background: var(--color-accent);
-  color: #09090b;
+  color: var(--color-accent-ink);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+.btn--primary:hover {
+  background: var(--color-accent-deep);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.btn--secondary:hover {
+  background: var(--color-paper-2);
 }
 
 /* Easter egg: barrel roll. Fixed nav rides along — that's the joke. */
@@ -118,4 +220,10 @@ body {
 
 .barrel {
   animation: barrel 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barrel {
+    animation: none;
+  }
 }

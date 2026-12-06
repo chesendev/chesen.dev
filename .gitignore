@@ -45,3 +45,7 @@ COPY_REVIEW.md
 
 # local Claude Code state
 .claude/settings.local.json
+
+# optional private overlay, copied in by scripts/ext.mjs
+/.overlay/
+/app/ext/

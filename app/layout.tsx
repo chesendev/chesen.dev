@@ -100,7 +100,7 @@ export default function RootLayout({
         {/* restore display mode before first paint — zero flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('chesen:mode')==='alt'){var d=document.documentElement;d.dataset.mode='alt';d.lang='en';}}catch(e){}`,
+            __html: `try{var m=localStorage.getItem('chesen:mode');if(m){var d=document.documentElement;d.dataset.mode=m;var l=localStorage.getItem('chesen:lang');if(l)d.lang=l;}}catch(e){}`,
           }}
         />
       </head>

@@ -38,7 +38,7 @@ jobs:
         if: ${{ env.OVERLAY_DEPLOY_KEY != '' }}
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.OVERLAY_REPOSITORY }}
+          repository: ${{ secrets.OVERLAY_REPOSITORY }}
           ssh-key: ${{ secrets.OVERLAY_DEPLOY_KEY }}
           path: .overlay
       - name: Detect package manager
@@ -82,11 +82,14 @@ jobs:
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Apply the overlay (or its stub)
-        run: node scripts/ext.mjs
+        run: node scripts/ext.mjs > /dev/null
       - name: Build with Next.js
-        run: ${{ steps.detect-package-manager.outputs.runner }} next build
+        # Run logs of a public repo are public: print the build output only
+        # when it fails.
+        run: |
+          ${{ steps.detect-package-manager.outputs.runner }} next build > "$RUNNER_TEMP/build.log" 2>&1 || { cat "$RUNNER_TEMP/build.log"; exit 1; }
       - name: Verify export output
-        run: ls out
+        run: test -f out/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

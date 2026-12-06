@@ -59,8 +59,8 @@ export function CommandPalette() {
         run: () => {
           navigator.clipboard
             .writeText(profile.email)
-            .then(() => toast("Email copied — talk soon."))
-            .catch(() => toast("Clipboard blocked — email is in Contact."));
+            .then(() => toast("Email copied."))
+            .catch(() => toast("Clipboard blocked. Email is in contact."));
         },
       },
       {
@@ -73,7 +73,7 @@ export function CommandPalette() {
       {
         id: "link-github",
         group: "Links",
-        label: "GitHub",
+        label: socials.github.label,
         hint: "chesendev",
         keywords: "code repos source",
         run: () => window.open(socials.github.url, "_blank", "noopener"),
@@ -81,7 +81,7 @@ export function CommandPalette() {
       {
         id: "link-linkedin",
         group: "Links",
-        label: "LinkedIn",
+        label: socials.linkedin.label,
         keywords: "profile network",
         run: () => window.open(socials.linkedin.url, "_blank", "noopener"),
       },
@@ -128,8 +128,6 @@ export function CommandPalette() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
-  useEffect(() => setSelected(0), [query]);
-
   const onInputKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
       e.preventDefault();
@@ -163,7 +161,7 @@ export function CommandPalette() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-[80] bg-black/70"
+          className="palette-backdrop"
           onClick={close}
         >
           <motion.div
@@ -174,13 +172,16 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
             transition={{ duration: 0.18, ease: EASE }}
-            className="mx-auto mt-[16vh] w-[min(92vw,560px)] overflow-hidden border border-zinc-800 bg-zinc-950 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.9)]"
+            className="palette"
             onClick={(e) => e.stopPropagation()}
           >
             <input
               ref={inputRef}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSelected(0);
+              }}
               onKeyDown={onInputKeyDown}
               role="combobox"
               aria-expanded="true"
@@ -189,17 +190,17 @@ export function CommandPalette() {
                 results[selected] ? `cmd-${results[selected].id}` : undefined
               }
               placeholder="Type a command…"
-              className="w-full border-b border-zinc-800 bg-transparent px-5 py-4 font-mono text-sm text-foreground placeholder:text-zinc-600 focus:outline-none"
+              className="palette__input"
             />
 
             <ul
               id="palette-list"
               role="listbox"
               aria-label="Commands"
-              className="max-h-[46vh] overflow-y-auto py-2"
+              className="palette__list"
             >
               {results.length === 0 && (
-                <li className="px-5 py-6 font-mono text-xs text-zinc-600">
+                <li className="palette__empty">
                   Nothing matches “{query}”. Try “email”.
                 </li>
               )}
@@ -210,31 +211,24 @@ export function CommandPalette() {
                 return (
                   <li key={cmd.id}>
                     {showGroup && (
-                      <p className="px-5 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-600">
-                        {cmd.group}
-                      </p>
+                      <p className="palette__group">{cmd.group}</p>
                     )}
                     <button
                       id={`cmd-${cmd.id}`}
                       role="option"
                       aria-selected={active}
+                      data-active={active ? "true" : undefined}
                       type="button"
                       onClick={() => {
                         close();
                         cmd.run();
                       }}
                       onPointerMove={() => setSelected(i)}
-                      className={`flex w-full items-center justify-between gap-4 px-5 py-2.5 text-left text-sm transition-colors ${
-                        active
-                          ? "bg-zinc-900 text-foreground shadow-[inset_2px_0_0_var(--color-accent)]"
-                          : "text-zinc-400"
-                      }`}
+                      className="palette__item"
                     >
                       <span>{cmd.label}</span>
                       {cmd.hint && (
-                        <span className="truncate font-mono text-xs text-zinc-600">
-                          {cmd.hint}
-                        </span>
+                        <span className="palette__hint">{cmd.hint}</span>
                       )}
                     </button>
                   </li>
@@ -242,9 +236,9 @@ export function CommandPalette() {
               })}
             </ul>
 
-            <div className="flex items-center gap-4 border-t border-zinc-800 px-5 py-2.5 font-mono text-[10px] text-zinc-600">
-              <span>↑↓ navigate</span>
-              <span>↵ run</span>
+            <div className="palette__foot">
+              <span>up/down navigate</span>
+              <span>enter run</span>
               <span>esc close</span>
             </div>
           </motion.div>

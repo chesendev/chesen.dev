@@ -18,6 +18,10 @@
  */
 :root {
   --accent-rgb: 254, 189, 17; /* #FEBD11 */
+  --mark-tile: #18181b;
+  --mark-dot: #52525b;
+  --mark-core: var(--color-accent);
+  --mark-ray: var(--color-accent);
 }
 
 /* Konami overdrive — the palette this site was born with. */

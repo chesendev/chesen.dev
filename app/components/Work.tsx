@@ -24,6 +24,11 @@ export function Work() {
                     {project.name}
                   </span>
                 </h3>
+                {project.status && (
+                  <p className="mt-3 inline-flex border border-zinc-700 px-2 py-0.5 font-mono text-xs text-zinc-400">
+                    {project.status}
+                  </p>
+                )}
                 {project.link && (
                   <a
                     href={project.link.url}

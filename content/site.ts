@@ -16,12 +16,14 @@ export const profile = {
   positioning:
     "Computer science student, building my backend foundations in public.",
   supporting:
-    "C#/.NET at the core, exploring blockchain along the way. Computer Science at Dokuz Eylül University, one repo at a time.",
+    "C#/.NET backend at the core, aimed at fintech and AI integration. Computer Science at Dokuz Eylül University, one repo at a time.",
+  subline: "C#/.NET backend at the core, aimed at fintech and AI integration.",
+  education: "Dokuz Eylül University, Computer Science, 2025 to 2030",
   availability: "Available for collaboration",
   location: "İzmir, Türkiye",
   email: "hello@chesen.dev",
   description:
-    "Mehdi Osmanoğlu (Chesen) — computer science student at Dokuz Eylül University. C#/.NET at the core, exploring blockchain along the way.",
+    "Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. C#/.NET backend at the core, aimed at fintech and AI integration.",
 } as const;
 
 export const socials = {
@@ -37,6 +39,7 @@ export type Project = {
   name: string;
   stack: string;
   link?: { label: string; url: string };
+  status?: string;
   problem: string;
   approach: string;
   learned: string;
@@ -58,6 +61,18 @@ export const projects: Project[] = [
     learned:
       "Deploys fail in ways tutorials don't cover. When a CI helper silently overrode my Next config and flattened the routes, reading CDN cache headers taught me more than any doc did.",
   },
+  {
+    index: "02",
+    name: "Source-based knowledge graph",
+    status: "in progress · private repository",
+    stack: "ASP.NET Core Web API · EF Core · PostgreSQL · pgvector (planned)",
+    problem:
+      "Information on a subject is scattered across books, archives and articles, and most summaries never say where a claim came from. I wanted a store where every record carries its source.",
+    approach:
+      "A topic-agnostic engine: entities, events and their relationships modelled in PostgreSQL through EF Core, served by an ASP.NET Core Web API, with an admin flow where every record is verified by hand and content is kept in multiple languages. Next: pgvector embeddings and a RAG assistant that answers only with citations. The first dataset is private; a public demo will use a neutral topic.",
+    // TODO(owner): write this one yourself.
+    learned: "TODO",
+  },
 ];
 
 export const about = {
@@ -67,7 +82,8 @@ export const about = {
   languages: [
     { name: "Kurdish", level: "native" },
     { name: "Turkish", level: "native" },
-    { name: "English", level: "professional" },
+    { name: "English", level: "upper-intermediate" },
+    { name: "German", level: "learning" },
   ],
   toolbox: [
     "C# / .NET",
@@ -81,23 +97,35 @@ export const about = {
     "Photoshop",
   ],
   log: [
-    { year: "2026", entry: "Avalanche Team1 — collaborator" },
-    { year: "2026", entry: "ODTÜ Blockchain Days — attendee" },
-    { year: "2026", entry: "exercism.io — C# track, daily practice" },
-    { year: "2025", entry: "DevFest Istanbul — attendee" },
-    { year: "····", entry: "Computer Science, Dokuz Eylül University — 2025–2030" },
+    { year: "2026", entry: "DevFest İzmir'26, staff" },
+    { year: "2026", entry: "GDG İzmir, social media team" },
+    { year: "2026", entry: "Avalanche Team1, collaborator" },
+    { year: "2026", entry: "ODTÜ Blockchain Days, attendee" },
+    { year: "2025", entry: "DevFest Istanbul, attendee" },
+  ],
+  // Grouped stack read by the redesign; the flat toolbox above goes with the old About.
+  stack: [
+    { group: "Core", items: "C# / .NET", note: "8-week C# track, written by hand" },
+    { group: "This site", items: "TypeScript, Next.js, Tailwind CSS", note: "built and deployed from zero" },
+    { group: "Also written", items: "Java, C++, Python, SQL" },
+    { group: "Tools", items: "Git & GitHub, Photoshop" },
   ],
 } as const;
 
 export const now = [
-  "Avalanche Team1 Collaborator — contributing to the ecosystem.",
-  "Working through the Computer Science program at Dokuz Eylül University.",
-  "Deepening C#/.NET fundamentals — daily practice on the Exercism C# track.",
+  "GDG İzmir social media team. Staffed DevFest İzmir'26 in December.",
+  "Learning C# by writing it myself: an 8-week C# track plus a .NET-adapted AI engineering roadmap, with CS50 alongside.",
+  "Experimenting with AI agents and a local LLM setup.",
+  "Computer Science at Dokuz Eylül, year one.",
 ] as const;
+
+export const nowUpdated = "updated Dec 2026";
+
+// Footer line.
+export const colophon = "Designed and built from zero.";
 
 export const nav = [
   { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
-  { href: "#now", label: "Now" },
   { href: "#contact", label: "Contact" },
 ] as const;

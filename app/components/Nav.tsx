@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { nav, profile } from "../../content/site";
+import { Mark } from "./Mark";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,8 +26,8 @@ export function Nav() {
         aria-label="Primary"
         className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6 sm:px-10"
       >
-        <a href="#top" className="font-mono text-sm text-foreground">
-          chesen<span className="text-accent">.dev</span>
+        <a href="#top" aria-label="Home" className="block">
+          <Mark size={32} />
         </a>
 
         <ul className="hidden items-center gap-6 md:flex">

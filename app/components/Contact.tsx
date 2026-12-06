@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { profile, socials } from "../../content/site";
+import { colophon, profile, socials } from "../../content/site";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { EASE, Magnetic, Reveal } from "./motion";
 
@@ -98,11 +98,7 @@ export function Contact() {
           <p>
             © {year} {profile.name} · {profile.domain}
           </p>
-          <p>
-            Built with <span className="text-rose-400">♥</span> by{" "}
-            <span className="text-zinc-300">{profile.handle}</span> — no
-            template.
-          </p>
+          <p>{colophon}</p>
         </div>
       </div>
     </footer>

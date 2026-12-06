@@ -1,0 +1,56 @@
+.mark {
+  display: block;
+  overflow: visible;
+}
+
+.tile {
+  fill: var(--mark-tile);
+}
+
+.core {
+  fill: var(--mark-core);
+}
+
+.dot {
+  fill: var(--mark-dot);
+  transform-box: view-box;
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out 300ms;
+}
+
+.ray {
+  stroke: var(--mark-ray);
+  transform-box: view-box;
+  /* the spoke grows outward from its inner end */
+  transform-origin: 32px 14.4px;
+  transform: scaleY(0);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mark[data-rays] .dot {
+  transform: translateY(-10.13px);
+  opacity: 0;
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out 300ms;
+}
+
+.mark[data-rays] .ray {
+  transform: scaleY(1);
+}
+
+.mark:not([data-rays]) .dot {
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .ray,
+  .mark[data-rays] .dot,
+  .mark:not([data-rays]) .dot {
+    transition: none;
+  }
+}

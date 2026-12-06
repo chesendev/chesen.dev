@@ -145,7 +145,7 @@ Her faz bir öncekinin üstüne kurulur (1 → 2 → 3 → 4 → 5); paralel ça
 | 1–5 | bitti (Antigravity yazdı, Claude inceledi; Claude bir düzeltme ekledi: `@source` satırı) | #2–#6 → `redesign` |
 | — | ilk projenin metni geri getirildi, tireler virgüle çevrildi (kullanıcı onayı) | #7 → `redesign` |
 | 6 | bitti (Claude): sloplint `--kept` 0 FAIL, 0 REFLEX; `#now` ve eski başlıklar damgada gerekçeli; `.hallmark/compare.html` | #8 → `redesign` |
-| 7 | kullanıcı onayı bekliyor: `redesign` → `main` birleşince canlıya çıkar | #9 |
+| 7 | bitti: kullanıcı onayladı, 7 Aralık 2026 yayında | #9 → `main` |
 
 Not: `redesign` toplama dalı açıkken Git `refs/heads/redesign/*` oluşturmaya izin vermediği için
 faz dalları tireli adlandırıldı (`redesign-1-scaffold` … `redesign-5-polish`). PR'lar sıralı

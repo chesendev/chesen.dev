@@ -11,6 +11,7 @@ export const profile = {
   domain: "chesen.dev",
   url: "https://chesen.dev",
   title: "Computer Science Student",
+  headline: "Computer science student, year one",
   university: "Dokuz Eylül University",
   kicker: "Chesen · Computer Science Student",
   positioning:

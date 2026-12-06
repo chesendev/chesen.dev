@@ -142,8 +142,17 @@ Her faz bir öncekinin üstüne kurulur (1 → 2 → 3 → 4 → 5); paralel ça
 | Faz | Durum | PR |
 |---|---|---|
 | 0 | bitti (Claude) | doğrudan `main` |
-| 1–7 | sırada (Antigravity) | — |
+| 1 | incelemede (Antigravity → Claude) | #2 (`redesign-1-scaffold` → `redesign`) |
+| 2 | incelemede (Antigravity → Claude) | #3 (`redesign-2-shell` → `redesign-1-scaffold`) |
+| 3 | incelemede (Antigravity → Claude) | #4 (`redesign-3-hero` → `redesign-2-shell`) |
+| 4 | incelemede (Antigravity → Claude) | #5 (`redesign-4-sections` → `redesign-3-hero`) |
+| 5 | incelemede (Antigravity → Claude) | #6 (`redesign-5-polish` → `redesign-4-sections`) |
+| 6–7 | sırada (inceleme ve birleştirme sonrası) | — |
 
-Ortam: dev sunucu `npx next dev -p 3456`. `.overlay/` (git dışı) isteğe bağlı private overlay'in
-klonudur; varsa `npm run dev`/`build` onu uygular, yoksa stub yazar. Ayrıntısı ve bekleyen
-operasyon adımları overlay'in kendi `AGENTS.md` dosyasında.
+Not: `redesign` toplama dalı açıkken Git `refs/heads/redesign/*` oluşturmaya izin vermediği için
+faz dalları tireli adlandırıldı (`redesign-1-scaffold` … `redesign-5-polish`). PR'lar sıralı
+yığınlandı; önceki PR `redesign`'a birleştikçe sıradaki PR'ın tabanı `redesign`'a çevrilir.
+
+Ortam: dev sunucu `npx next dev -p 3456` (3456 meşgulse `-p 3457`). `.overlay/` (git dışı) isteğe
+bağlı private overlay'in klonudur; varsa `npm run dev`/`build` onu uygular, yoksa stub yazar.
+Ayrıntısı ve operasyon adımları overlay'in kendi `AGENTS.md` dosyasında.

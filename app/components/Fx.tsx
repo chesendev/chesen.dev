@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { socials } from "../../content/site";
+import { profile, socials } from "../../content/site";
 import { EASE } from "./motion";
 
 const KONAMI = [
@@ -26,10 +26,10 @@ declare global {
 
 /**
  * Ambient client effects: styled console greeting, konami overdrive,
- * barrel roll listener, and the global toast. One component, one purpose
- * each — none of them touch layout.
+ * barrel roll listener, and the global toast.
  */
 export function Fx() {
+  const reduced = useReducedMotion();
   const [message, setMessage] = useState<string | null>(null);
 
   // console greeting — once per page load
@@ -37,29 +37,30 @@ export function Fx() {
     if (window.__chesenHello) return;
     window.__chesenHello = true;
     console.log(
-      "%c chesen.dev %c built by hand, no template %c",
-      "background:#febd11;color:#09090b;font-weight:bold;padding:2px 8px;",
-      "background:#18181b;color:#f4f4f5;padding:2px 8px;",
+      `%c ${profile.domain} %c built by hand, no template %c`,
+      "background:#eb8937;color:#17120e;font-weight:bold;padding:2px 8px;border-radius:999px 0 0 999px;",
+      "background:#1c1815;color:#f2ede6;padding:2px 8px;border-radius:0 999px 999px 0;",
       "",
     );
     console.log(
-      `curious how the signal field works? → ${socials.github.url}\n⌘K works. so does ↑↑↓↓←→←→BA.`,
+      `curious how this site is built? ${socials.github.url}\n⌘K works. so does ↑↑↓↓←→←→BA.`,
     );
   }, []);
 
-  // konami → overdrive (the palette this site launched with)
+  // konami → single-hue green overdrive accent (K7)
   useEffect(() => {
     let progress = 0;
     let timer: ReturnType<typeof setTimeout>;
     const onKey = (e: KeyboardEvent) => {
       const key = e.key.toLowerCase();
-      progress = key === KONAMI[progress] ? progress + 1 : key === KONAMI[0] ? 1 : 0;
+      progress =
+        key === KONAMI[progress] ? progress + 1 : key === KONAMI[0] ? 1 : 0;
       if (progress === KONAMI.length) {
         progress = 0;
         document.documentElement.setAttribute("data-overdrive", "");
         window.dispatchEvent(
           new CustomEvent("chesen:toast", {
-            detail: "OVERDRIVE — original palette restored for 8s.",
+            detail: "overdrive active for 8s.",
           }),
         );
         clearTimeout(timer);
@@ -113,13 +114,12 @@ export function Fx() {
         <motion.div
           role="status"
           aria-live="polite"
-          initial={{ opacity: 0, y: 12 }}
+          initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 12 }}
-          transition={{ duration: 0.25, ease: EASE }}
-          className="fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 border border-zinc-800 bg-zinc-950 px-4 py-2 font-mono text-xs text-zinc-200 shadow-[0_16px_48px_-16px_rgba(0,0,0,0.8)]"
+          exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.22, ease: EASE }}
+          className="toast"
         >
-          <span className="mr-2 text-accent">▸</span>
           {message}
         </motion.div>
       )}

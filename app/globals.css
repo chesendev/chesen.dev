@@ -6,6 +6,7 @@
 /* Hallmark · dismissed 25 · single-sentence display statement set at 30ch inside the claim panel on chesen.dev */
 @import "tailwindcss";
 @import "./tokens.css";
+@source "../.overlay/app";
 
 @theme inline {
   --color-background: var(--color-paper);

@@ -56,11 +56,11 @@ export const projects: Project[] = [
       url: "https://github.com/chesendev/chesen.dev",
     },
     problem:
-      "A portfolio has one job: prove you can build. A template proves the opposite. So the site itself became the first project.",
+      "A portfolio has one job: prove you can build. A template proves the opposite. So the site itself became the first project: designed, built and deployed from zero, in public.",
     approach:
-      "A typed content layer as the single source of truth, a keyboard-driven ⌘K palette, statically exported to GitHub Pages through CI.",
+      "Next.js 16 with a typed content layer as the single source of truth, a keyboard-driven ⌘K palette and a generated metadata suite, statically exported and shipped to GitHub Pages through a CI pipeline.",
     learned:
-      "Deploys fail in ways tutorials don't cover. Reading CDN cache headers taught me more than any doc did.",
+      "Deploys fail in ways tutorials don't cover. When a CI helper silently overrode my Next config and flattened the routes, reading CDN cache headers taught me more than any doc did.",
   },
   {
     index: "02",

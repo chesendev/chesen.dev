@@ -75,9 +75,11 @@
   --tracking-display: -0.03em;
   --display-weight: 500;
 
-  /* RGB mirror for transitional canvas effects until removed in Phase 5 */
-  --accent-rgb: 235, 134, 52;
-  --color-overdrive: #34d399;
+  /* Konami overdrive single-hue green accent tokens (K7) */
+  --color-overdrive: oklch(70% 0.16 160);
+  --color-overdrive-deep: oklch(64% 0.16 158);
+  --color-overdrive-soft: oklch(36% 0.08 160);
+  --color-overdrive-focus: oklch(76% 0.14 162);
 
   /* Ring mark colors bound to the Ultraviolet orange night palette */
   --mark-tile: var(--color-paper-3);

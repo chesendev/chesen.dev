@@ -2,7 +2,7 @@
  * hero: Stage · nav: floating pill · footer: statement · imagery: none · signature: the now card beside the hero, numbered in orange · ultraviolet: night, accent retinted orange at hue 52 by request
  * axes: dark/geometric-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, text-led personal site without photos; anchored by the live now card beside the hero */
-/* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched mode-veil indicator of chesen.dev */
+/* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched transition veil of this personal site */
 /* Hallmark · dismissed 25 · single-sentence display statement set at 30ch inside the claim panel on chesen.dev */
 @import "tailwindcss";
 @import "./tokens.css";
@@ -29,10 +29,12 @@
   --font-display: var(--font-display);
 }
 
-/* Konami overdrive — alternate single-hue accent override. */
+/* Konami overdrive — alternate single-hue green accent override (K7). */
 [data-overdrive] {
   --color-accent: var(--color-overdrive);
-  --accent-rgb: 52, 211, 153;
+  --color-accent-deep: var(--color-overdrive-deep);
+  --color-accent-soft: var(--color-overdrive-soft);
+  --color-focus: var(--color-overdrive-focus);
 }
 
 /*
@@ -857,6 +859,53 @@
     grid-template-columns: minmax(0, 1fr);
     padding: var(--space-lg);
   }
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  z-index: var(--z-toast);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--color-rule-2),
+    var(--shadow-card);
+  padding: var(--space-sm) var(--space-lg);
+  font: 500 var(--text-sm) / 1.2 var(--font-display);
+  white-space: nowrap;
+}
+
+/* 404 page */
+.notfound {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-md);
+  padding-block: var(--space-2xl);
+}
+
+.notfound__code {
+  font: 300 var(--text-display) / 0.9 var(--font-display);
+  color: var(--color-accent);
+}
+
+.notfound h1 {
+  font-size: var(--text-section);
+  line-height: 1.05;
+  text-transform: lowercase;
+  max-width: 18ch;
+}
+
+.notfound .lead {
+  margin-bottom: var(--space-md);
 }
 
 /* Easter egg: barrel roll. Fixed nav rides along — that's the joke. */

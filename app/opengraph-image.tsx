@@ -4,7 +4,7 @@ import { profile } from "../content/site";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${profile.name} — ${profile.title}`;
+export const alt = `${profile.name}, ${profile.title}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -16,9 +16,9 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#09090b",
+          background: "#13100e",
           padding: 72,
-          fontFamily: "Georgia, serif",
+          fontFamily: "system-ui, sans-serif",
         }}
       >
         <div
@@ -26,28 +26,36 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "#71717a",
+            color: "#a69d91",
             fontSize: 24,
-            letterSpacing: 6,
           }}
         >
-          <span>{profile.domain.toUpperCase()}</span>
-          <span style={{ color: "#febd11" }}>●</span>
+          <span>{profile.domain}</span>
+          <span
+            style={{
+              width: 16,
+              height: 16,
+              borderRadius: 999,
+              background: "#eb8937",
+            }}
+          />
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 96, color: "#f4f4f5" }}>
-            {profile.firstName}
-          </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
               display: "flex",
-              fontSize: 96,
-              fontStyle: "italic",
-              color: "#febd11",
+              fontSize: 80,
+              fontWeight: 500,
+              lineHeight: 1.02,
+              letterSpacing: -2,
+              color: "#f2ede6",
             }}
           >
-            {profile.lastName}
+            {profile.headline.toLowerCase()}
+          </div>
+          <div style={{ display: "flex", fontSize: 28, color: "#a69d91" }}>
+            {profile.education}
           </div>
         </div>
 
@@ -56,13 +64,15 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
+            borderTop: "1px solid #342e2a",
+            paddingTop: 28,
           }}
         >
-          <span style={{ color: "#d4d4d8", fontSize: 30, maxWidth: 760 }}>
-            {profile.positioning}
+          <span style={{ color: "#d2cbc2", fontSize: 26, maxWidth: 780 }}>
+            {profile.subline}
           </span>
-          <span style={{ color: "#71717a", fontSize: 22 }}>
-            C# / .NET · Backend
+          <span style={{ color: "#eb8937", fontSize: 24, fontWeight: 500 }}>
+            {profile.name}
           </span>
         </div>
       </div>

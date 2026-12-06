@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. C#/.NET at the core.">
+<title>Mehdi Osmanoğlu, computer science student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Onest:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="slab">
+  <div class="container slab__row">
+    <a class="mark" href="#top" aria-label="Mehdi Osmanoğlu, home">
+      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+        <rect class="mark__tile" width="64" height="64" rx="16"/>
+        <g class="mark__dots"><circle cx="18" cy="18" r="3"/><circle cx="32" cy="18" r="3"/><circle cx="46" cy="18" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="46" cy="32" r="3"/><circle cx="18" cy="46" r="3"/><circle cx="32" cy="46" r="3"/><circle cx="46" cy="46" r="3"/></g>
+        <circle class="mark__live" cx="32" cy="32" r="6"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="kbd" type="button" aria-label="Open command palette">⌘K</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container">
+    <div class="hero__text">
+      <h1>computer science student, year one</h1>
+      <p class="edu">Dokuz Eylül University, Computer Science, 2025 to 2030</p>
+      <p class="lead">C#/.NET backend at the core, aimed at fintech and AI integration.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:hello@chesen.dev">email me</a>
+        <a class="btn btn--secondary" href="https://github.com/chesendev">github</a>
+      </div>
+    </div>
+
+    <aside class="nowcard" id="now" aria-labelledby="now-title">
+      <div class="nowcard__head">
+        <h2 id="now-title">now</h2>
+        <p class="nowcard__updated">updated Dec 2026</p>
+      </div>
+      <ol class="nowcard__list">
+        <li>GDG İzmir social media team. Staffed DevFest İzmir’26 in December.</li>
+        <li>Learning C# by writing it myself: an 8-week C# track plus a .NET-adapted AI engineering roadmap, with CS50 alongside.</li>
+        <li>Experimenting with AI agents and a local LLM setup.</li>
+        <li>Computer Science at Dokuz Eylül, year one.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="claim">
+    <div class="container">
+      <p class="claim__text">Fundamentals practiced daily, not collected as résumé keywords.</p>
+    </div>
+  </section>
+
+  <section class="work container" id="work" aria-label="Work">
+  <article class="case">
+    <div class="case__head">
+      <h3>chesen.dev</h3>
+      <ul class="case__stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+      <a href="https://github.com/chesendev/chesen.dev">github.com/chesendev/chesen.dev</a>
+    </div>
+    <dl class="case__rows">
+      <div><dt>problem</dt><dd>A portfolio has one job: prove you can build. A template proves the opposite. So the site itself became the first project.</dd></div>
+      <div><dt>approach</dt><dd>A typed content layer as the single source of truth, a keyboard-driven ⌘K palette, statically exported to GitHub Pages through CI.</dd></div>
+      <div><dt>learned</dt><dd>Deploys fail in ways tutorials don’t cover. Reading CDN cache headers taught me more than any doc did.</dd></div>
+    </dl>
+  </article>
+  <article class="case">
+    <div class="case__head">
+      <h3>Source-based knowledge graph</h3>
+      <p class="badge">in progress · private repository</p>
+      <ul class="case__stack"><li>ASP.NET Core Web API</li><li>EF Core</li><li>PostgreSQL</li><li>pgvector (planned)</li></ul>
+    </div>
+    <dl class="case__rows">
+      <div><dt>problem</dt><dd>Information on a subject is scattered across books, archives and articles, and most summaries never say where a claim came from. I wanted a store where every record carries its source.</dd></div>
+      <div><dt>approach</dt><dd>A topic-agnostic engine: entities, events and their relationships modelled in PostgreSQL through EF Core, served by an ASP.NET Core Web API, with an admin flow where every record is verified by hand and content is kept in multiple languages. Next: pgvector embeddings and a RAG assistant that answers only with citations. The first dataset is private; a public demo will use a neutral topic.</dd></div>
+      <div><dt>learned</dt><dd><span class="todo">TODO</span></dd></div>
+    </dl>
+  </article>
+  </section>
+
+  <section class="kit container" id="about">
+    <div class="kit__log">
+      <h2>log</h2>
+      <ol class="log">
+        <li><span class="log__y">2026</span>DevFest İzmir’26, staff</li>
+        <li><span class="log__y">2026</span>GDG İzmir, social media team</li>
+        <li><span class="log__y">2026</span>Avalanche Team1, collaborator</li>
+        <li><span class="log__y">2026</span>ODTÜ Blockchain Days, attendee</li>
+        <li><span class="log__y">2025</span>DevFest Istanbul, attendee</li>
+      </ol>
+    </div>
+    <div class="kit__stackcol">
+      <h2>stack</h2>
+      <table class="kit__stack">
+        <tbody>
+          <tr><th scope="row">Core</th><td><span class="kit__what">C# / .NET</span><span class="kit__note">8-week C# track, written by hand</span></td></tr>
+          <tr><th scope="row">This site</th><td><span class="kit__what">TypeScript, Next.js, Tailwind CSS</span><span class="kit__note">built and deployed from zero</span></td></tr>
+          <tr><th scope="row">Also written</th><td><span class="kit__what">Java, C++, Python, SQL</span></td></tr>
+          <tr><th scope="row">Tools</th><td><span class="kit__what">Git &amp; GitHub, Photoshop</span></td></tr>
+        </tbody>
+      </table>
+      <div class="kit__langs">
+        <h3>Languages</h3>
+        <p><span>Kurdish</span> native</p>
+        <p><span>Turkish</span> native</p>
+        <p><span>English</span> upper-intermediate</p>
+        <p><span>German</span> learning</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="container">
+    <p class="foot__statement">Say hello.</p>
+    <div class="foot__mail">
+      <a class="foot__address" href="mailto:hello@chesen.dev">hello@chesen.dev</a>
+      <button class="btn btn--secondary" type="button">copy</button>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/chesendev">GitHub</a>
+      <a href="https://www.linkedin.com/in/mehdiosmanoglu">LinkedIn</a>
+    </div>
+    <p class="foot__small">© <span class="num">2026</span> Mehdi Osmanoğlu. Designed and built from zero.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -28,6 +28,14 @@ export function ModeGate({
     setMode(document.documentElement.dataset.mode ? "alt" : "public");
   }, []);
 
+  // the display layer can switch in place; follow it
+  useEffect(() => {
+    const follow = () =>
+      setMode(document.documentElement.dataset.mode ? "alt" : "public");
+    window.addEventListener("chesen:mode-change", follow);
+    return () => window.removeEventListener("chesen:mode-change", follow);
+  }, []);
+
   if (mode === "alt") return <AltSite view={view} />;
   return <>{children}</>;
 }

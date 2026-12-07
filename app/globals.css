@@ -618,6 +618,19 @@
   color: var(--color-accent);
 }
 
+.mark-turn {
+  display: block;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-turn {
+    transform: none;
+    transition: none;
+  }
+}
+
 .mark-link:hover {
   --mark-core: var(--color-ink);
 }

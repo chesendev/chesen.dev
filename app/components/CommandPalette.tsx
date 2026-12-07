@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { nav, profile, socials } from "../../content/site";
+import { eggs, nav, profile, socials } from "../../content/site";
 import { toast } from "../lib/toast";
 import { EASE } from "./motion";
 
@@ -12,8 +12,105 @@ type Command = {
   label: string;
   hint?: string;
   keywords?: string;
+  /** Never listed; runs only when the query equals one of `triggers`. */
+  hidden?: boolean;
+  triggers?: readonly string[];
   run: () => void;
 };
+
+const emit = (name: string, detail?: unknown) =>
+  window.dispatchEvent(new CustomEvent(name, { detail }));
+
+function copyEmail(ok: string, blocked: string) {
+  navigator.clipboard
+    .writeText(profile.email)
+    .then(() => toast(ok))
+    .catch(() => toast(blocked));
+}
+
+const smooth = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+
+/** Commands that only answer to their exact name. */
+const HIDDEN: Command[] = [
+  {
+    id: "egg-dotnet",
+    group: "Actions",
+    label: "dotnet run",
+    hidden: true,
+    triggers: ["dotnet run"],
+    run: () => {
+      toast(eggs.palette.dotnet);
+      setTimeout(() => emit("chesen:barrel"), 500);
+    },
+  },
+  {
+    id: "egg-blame",
+    group: "Actions",
+    label: "git blame",
+    hidden: true,
+    triggers: ["git blame"],
+    run: () => {
+      document
+        .querySelector(".log")
+        ?.scrollIntoView({ block: "center", behavior: smooth() });
+      toast(eggs.palette.blame);
+    },
+  },
+  {
+    id: "egg-sudo",
+    group: "Actions",
+    label: "sudo hire chesen",
+    hidden: true,
+    triggers: ["sudo hire chesen"],
+    run: () => copyEmail(eggs.palette.sudo, eggs.palette.sudoBlocked),
+  },
+  {
+    id: "egg-rm",
+    group: "Actions",
+    label: "rm -rf /",
+    hidden: true,
+    triggers: ["rm -rf /", "rm -rf"],
+    run: () => {
+      toast(eggs.palette.rm);
+      emit("chesen:shake");
+    },
+  },
+  {
+    id: "egg-flip",
+    group: "Actions",
+    label: "flip",
+    hidden: true,
+    triggers: ["flip"],
+    run: () => emit("chesen:flip"),
+  },
+  {
+    id: "egg-discover",
+    group: "Actions",
+    label: "discover",
+    hidden: true,
+    triggers: ["discover"],
+    run: () => emit("chesen:discover"),
+  },
+  {
+    id: "egg-deutsch",
+    group: "Actions",
+    label: "deutsch",
+    hidden: true,
+    triggers: ["deutsch"],
+    run: () => toast(eggs.palette.deutsch),
+  },
+  ...eggs.greetings.map((g) => ({
+    id: `egg-greet-${g.lang}`,
+    group: "Actions" as const,
+    label: g.text,
+    hidden: true,
+    triggers: [g.lang],
+    run: () => emit("chesen:greet", g.lang),
+  })),
+];
 
 function scrollToSection(href: string) {
   document.querySelector(href)?.scrollIntoView({ block: "start" });
@@ -56,12 +153,8 @@ export function CommandPalette() {
         label: "Copy email",
         hint: profile.email,
         keywords: "mail contact reach hire",
-        run: () => {
-          navigator.clipboard
-            .writeText(profile.email)
-            .then(() => toast("Email copied."))
-            .catch(() => toast("Clipboard blocked. Email is in contact."));
-        },
+        run: () =>
+          copyEmail("Email copied.", "Clipboard blocked. Email is in contact."),
       },
       {
         id: "barrel-roll",
@@ -85,18 +178,24 @@ export function CommandPalette() {
         keywords: "profile network",
         run: () => window.open(socials.linkedin.url, "_blank", "noopener"),
       },
+      ...HIDDEN,
     ],
     [],
   );
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter((c) =>
-      `${c.label} ${c.keywords ?? ""} ${c.hint ?? ""}`
-        .toLowerCase()
-        .includes(q),
-    );
+    const visible = commands.filter((c) => !c.hidden);
+    const exact = commands.filter((c) => c.hidden && c.triggers?.includes(q));
+    if (!q) return visible;
+    return [
+      ...exact,
+      ...visible.filter((c) =>
+        `${c.label} ${c.keywords ?? ""} ${c.hint ?? ""}`
+          .toLowerCase()
+          .includes(q),
+      ),
+    ];
   }, [commands, query]);
 
   // global hotkey + external open requests (nav button)
@@ -126,6 +225,8 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
+    // global shortcuts stand down while the palette is open
+    document.documentElement.toggleAttribute("data-palette-open", open);
   }, [open]);
 
   const onInputKeyDown = (e: React.KeyboardEvent) => {

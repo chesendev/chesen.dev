@@ -922,6 +922,62 @@
   opacity: 1;
 }
 
+/* discover: a route card */
+.discover {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-xl);
+  z-index: 70;
+  width: min(760px, calc(100vw - 2 * var(--gutter)));
+  transform: translateX(-50%);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.discover__line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0 0 var(--space-xs);
+  list-style: none;
+  overflow-x: auto;
+  background: linear-gradient(var(--color-rule-2), var(--color-rule-2)) 0 5px / 100% 1px no-repeat;
+}
+
+.discover__line li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.discover__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.discover__city {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.discover__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
 /* 404 page */
 .notfound {
   min-height: 100svh;

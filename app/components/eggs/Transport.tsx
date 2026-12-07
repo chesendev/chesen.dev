@@ -106,8 +106,9 @@ export function Transport() {
     };
   }, []);
 
+  if (!hud.on) return null;
   return (
-    <div className="hud" aria-hidden="true" data-on={hud.on ? "" : undefined}>
+    <div className="hud" aria-hidden="true" data-on="">
       {hud.text}
     </div>
   );

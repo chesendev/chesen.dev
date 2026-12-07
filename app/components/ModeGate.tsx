@@ -18,9 +18,12 @@ const AltSite = dynamic(() => import("../ext/mode"), {
 export function ModeGate({
   children,
   view = "home",
+  printable,
 }: {
   children: ReactNode;
   view?: "home" | "not-found";
+  /** What paper gets while another layer is on screen. */
+  printable?: ReactNode;
 }) {
   const [mode, setMode] = useState<"public" | "alt" | null>(null);
 
@@ -36,6 +39,12 @@ export function ModeGate({
     return () => window.removeEventListener("chesen:mode-change", follow);
   }, []);
 
-  if (mode === "alt") return <AltSite view={view} />;
+  if (mode === "alt")
+    return (
+      <>
+        {printable && <div className="print-sheet">{printable}</div>}
+        <AltSite view={view} />
+      </>
+    );
   return <>{children}</>;
 }

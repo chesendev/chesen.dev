@@ -1,15 +1,22 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { eggs } from "../../../content/site";
+import { isToday, parseMonthDay, useClientCheck } from "./clock";
 import { installConsoleApi } from "./consoleApi";
 import { Transport } from "./Transport";
 
 const Discover = dynamic(() => import("./Discover"), { ssr: false });
+const Birthday = dynamic(() => import("./Birthday"), { ssr: false });
+
+const isBirthday = () => isToday(parseMonthDay(eggs.birthday));
 
 /** Mounts every small hidden touch of the public site. */
 export function Eggs() {
   const [discover, setDiscover] = useState(false);
+  const closeDiscover = useCallback(() => setDiscover(false), []);
+  const birthday = useClientCheck(isBirthday);
 
   useEffect(() => {
     installConsoleApi();
@@ -21,7 +28,8 @@ export function Eggs() {
   return (
     <>
       <Transport />
-      {discover && <Discover onClose={() => setDiscover(false)} />}
+      {discover && <Discover onClose={closeDiscover} />}
+      {birthday && <Birthday />}
     </>
   );
 }

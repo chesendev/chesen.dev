@@ -3,6 +3,8 @@
  * Components render this; they do not own copy.
  */
 
+import { RING_COUNT } from "../app/components/ring";
+
 export const profile = {
   name: "Mehdi Osmanoğlu",
   firstName: "Mehdi",
@@ -151,3 +153,68 @@ export const nav = [
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ] as const;
+
+// Small hidden touches. Dates are read in `timeZone`, on the client only.
+export const eggs = {
+  timeZone: "Europe/Istanbul",
+  /** MM-DD, or "TODO" to switch the birthday touch off. */
+  birthday: "07-14",
+  markFullDay: { month: 3, day: RING_COUNT },
+  console: {
+    tagline: "built by hand, no template",
+    hints: [
+      "⌘K works. so does ↑↑↓↓←→←→BA. J K L work too.",
+      "try printing this page.",
+      "type chesen.help() for more.",
+    ],
+    help: [
+      "chesen.help()      this list",
+      "chesen.stack()     what I build with",
+      "chesen.now()       what I'm doing now",
+      "chesen.hire()      email + linkedin, email copied",
+      "chesen.discover()  a summer route",
+      "",
+      "some commands don't show up until you type them exactly.",
+      "try: git blame",
+    ],
+  },
+  palette: {
+    dotnet: "Build succeeded. 0 Warning(s). 0 Error(s).",
+    blame: "it was me. every line.",
+    sudo: "permission granted.",
+    sudoBlocked: "permission granted. the email is in contact.",
+    rm: "nice try.",
+    flipSkipped: "flip skipped (reduced motion).",
+    deutsch: "Ich lerne noch. 🙂",
+  },
+  /** Contact heading, cycled by clicking it. `ku` needs a native check. */
+  greetings: [
+    { lang: "en", text: "Say hello." },
+    { lang: "tr", text: "Merhaba de." },
+    { lang: "de", text: "Sag hallo." },
+    { lang: "ku", text: "Silav bike." }, // VERIFY
+  ],
+  greetingButton: "say hello in another language",
+  notFound: {
+    human: "this route doesn't exist.",
+  },
+  print: {
+    footer: "chesen.dev, printed from the site",
+  },
+  interrail: {
+    name: "DiscoverEU",
+    year: 2026,
+    months: "Aug to Sep",
+    stops: [
+      { city: "Amsterdam", nights: 3 },
+      { city: "Paris", nights: 3 },
+      { city: "Nice", nights: 2 },
+      { city: "Genoa", nights: 3 },
+      { city: "Milan", nights: 1 },
+      { city: "Bologna", nights: 3 },
+      { city: "Florence", nights: 3 },
+      { city: "Rome", nights: 5 },
+    ],
+  },
+} as const;
+

@@ -106,3 +106,23 @@
     --gap-columns: 16px;
   }
 }
+
+/* Paper: black on white, serif, no accent fills. */
+@media print {
+  :root {
+    --color-paper: #ffffff;
+    --color-paper-2: #ffffff;
+    --color-paper-3: #ffffff;
+    --color-ink: #14110f;
+    --color-ink-2: #111111;
+    --color-muted: #444444;
+    --color-rule: #bbbbbb;
+    --color-rule-2: #888888;
+    --color-accent: #14110f;
+    --color-accent-deep: #14110f;
+    --color-accent-soft: #ffffff;
+    --color-accent-ink: #ffffff;
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: Georgia, "Times New Roman", serif;
+  }
+}

@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, text-led personal site without photos; anchored by the live now card beside the hero */
 /* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched transition veil of this personal site */
 /* Hallmark · dismissed 25 · single-sentence display statement set at 30ch inside the claim panel on chesen.dev */
+/* Hallmark · waive 39b · button.foot__greet is one word inside the display-size contact statement · the say hello greeting is display type, so its height is the type line, not a control size */
 /* Hallmark · dropped #now · the owner moved the now list into the hero card and removed its nav link */
 /* Hallmark · dropped mehdi osmanoğlu, selected work, about, toolbox, contact · the owner approved new heads: the year-one headline, work, log, stack and say hello */
 @import "tailwindcss";
@@ -115,8 +116,8 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 25%, transparent);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   :focus-visible {
@@ -618,6 +619,19 @@
   color: var(--color-accent);
 }
 
+.mark-turn {
+  display: block;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-turn {
+    transform: none;
+    transition: none;
+  }
+}
+
 .mark-link:hover {
   --mark-core: var(--color-ink);
 }
@@ -675,6 +689,17 @@
   letter-spacing: -0.04em;
   text-transform: lowercase;
   color: var(--color-ink);
+}
+
+.foot__greet {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+}
+
+.foot__greet:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
 }
 
 .foot__mail {
@@ -889,6 +914,128 @@
   white-space: nowrap;
 }
 
+/* J K L transport readout */
+.hud {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-xl);
+  z-index: 60;
+  transform: translateX(-50%);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  font: 500 var(--text-sm) / 1.4 var(--font-outlier);
+  pointer-events: none;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+@starting-style {
+  .hud {
+    opacity: 0;
+  }
+}
+
+/* discover: a route card */
+.discover {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-xl);
+  z-index: 70;
+  width: min(760px, calc(100% - 2 * var(--gutter)));
+  transform: translateX(-50%);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.discover__line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0 0 var(--space-xs);
+  list-style: none;
+  overflow-x: auto;
+  background: linear-gradient(var(--color-rule-2), var(--color-rule-2)) 0 5px / 100% 1px no-repeat;
+}
+
+.discover__line li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.discover__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.discover__city {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.discover__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* birthday */
+.cake {
+  margin-left: 0.25em;
+  font-size: 0.5em;
+  vertical-align: middle;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* idle screen */
+.idle {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+}
+
+.idle__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.idle[data-still] .idle__mark {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media print {
+  .idle {
+    display: none;
+  }
+}
+
 /* 404 page */
 .notfound {
   min-height: 100svh;
@@ -899,20 +1046,27 @@
   padding-block: var(--space-2xl);
 }
 
-.notfound__code {
-  font: 300 var(--text-display) / 0.9 var(--font-display);
-  color: var(--color-accent);
+.dotnet {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font: 400 var(--text-sm) / 1.6 var(--font-outlier);
+  white-space: pre;
+}
+
+.dotnet code {
+  font: inherit;
 }
 
 .notfound h1 {
-  font-size: var(--text-section);
-  line-height: 1.05;
-  text-transform: lowercase;
-  max-width: 18ch;
-}
-
-.notfound .lead {
-  margin-bottom: var(--space-md);
+  font: 400 var(--text-md) / 1.5 var(--font-body);
+  letter-spacing: 0;
+  color: var(--color-muted);
 }
 
 /* Easter egg: barrel roll. Fixed nav rides along — that's the joke. */
@@ -926,8 +1080,309 @@
   animation: barrel 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
+/* Easter egg: flip. Half a turn, a held beat, then back. */
+@keyframes flip {
+  0% {
+    transform: rotate(0deg);
+  }
+  10.5%,
+  89.5% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.flip {
+  animation: flip 3.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Easter egg: a short head-shake for commands that should not run. */
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.shake {
+  animation: shake 0.36s ease-in-out 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .barrel {
+  .barrel,
+  .flip,
+  .shake {
     animation: none;
+  }
+}
+
+/* Print: the page becomes a one-page CV. */
+.print-only,
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: var(--color-paper) !important;
+  }
+
+  body {
+    color: var(--color-ink);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  /* one type size for the sheet; a few roles step up below */
+  #site-root *,
+  .print-sheet * {
+    font-size: 9pt !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .print-only,
+  .print-sheet {
+    display: block;
+  }
+
+  .slab,
+  .skip-link,
+  .palette-backdrop,
+  .toast,
+  #mode-veil,
+  .hud,
+  .idle,
+  .discover,
+  .confetti,
+  .cake,
+  .claim,
+  .hero__text,
+  .foot,
+  .btn,
+  .nowcard__updated,
+  .case__rows div:has(.todo) {
+    display: none !important;
+  }
+
+  .site-container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .hero,
+  .work,
+  .kit,
+  .nowcard,
+  .case,
+  .kit__stackcol,
+  .kit__log,
+  .kit__langs {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .print-head {
+    margin-bottom: 8pt;
+    padding-bottom: 6pt;
+    border-bottom: 1px solid var(--color-rule-2);
+  }
+
+  #site-root .print-head__name,
+  .print-sheet .print-head__name {
+    font: 500 18pt / 1.15 var(--font-display) !important;
+  }
+
+  .print-head__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12pt;
+    margin: 2pt 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #site-root h2,
+  .print-sheet h2,
+  #site-root .kit__langs h3,
+  .print-sheet .kit__langs h3 {
+    margin: 9pt 0 3pt;
+    font: 600 10.5pt / 1.2 var(--font-display) !important;
+    text-transform: lowercase;
+  }
+
+  .nowcard__head {
+    display: block;
+  }
+
+  .nowcard__list,
+  .log,
+  .case__stack {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nowcard__list li,
+  .log li {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .nowcard__list li::before {
+    margin-right: 6pt;
+    color: var(--color-muted);
+  }
+
+  .case {
+    padding-block: 3pt;
+    break-inside: avoid;
+  }
+
+  #site-root .case h3,
+  .print-sheet .case h3 {
+    display: inline;
+    font: 600 10pt / 1.2 var(--font-display) !important;
+  }
+
+  .case__head {
+    display: block;
+  }
+
+  .case__head > * {
+    display: inline;
+    margin: 0 6pt 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .case__stack li {
+    display: inline;
+    padding: 0;
+    border: 0;
+  }
+
+  .case__stack li + li::before {
+    content: ", ";
+  }
+
+  .case__rows {
+    margin: 1pt 0 0;
+  }
+
+  .case__rows div {
+    display: grid;
+    grid-template-columns: 52pt minmax(0, 1fr);
+    gap: 6pt;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .case__rows dt,
+  .case__rows dd {
+    padding: 0;
+  }
+
+  .case__rows dt {
+    color: var(--color-muted);
+  }
+
+  .case__rows dd {
+    margin: 0;
+  }
+
+  .kit {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .kit__stackcol {
+    order: -1;
+  }
+
+  .kit__stack {
+    border-collapse: collapse;
+  }
+
+  .kit__stack th,
+  .kit__stack td {
+    padding: 0 8pt 0 0;
+    border: 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .kit__what,
+  .kit__note {
+    display: inline;
+  }
+
+  .kit__note::before {
+    content: ", ";
+    color: var(--color-muted);
+  }
+
+  .kit__langs p {
+    display: inline;
+    margin: 0 12pt 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .log__y {
+    margin-right: 6pt;
+    color: var(--color-muted);
+  }
+
+  .log li,
+  .kit__stack tr {
+    break-inside: avoid;
+  }
+
+  a,
+  .case a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a[href^="http"]:not([data-print-bare])::after {
+    content: " (" attr(href) ")";
+    color: var(--color-muted);
+  }
+
+  .print-foot {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    color: var(--color-muted);
+    text-align: center;
   }
 }

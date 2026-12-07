@@ -30,6 +30,7 @@ export function Work() {
                   href={project.link.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-print-bare=""
                 >
                   {project.link.label}
                 </a>

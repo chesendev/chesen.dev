@@ -1,22 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { profile, socials } from "../../content/site";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { eggs, profile, socials } from "../../content/site";
+import { toast } from "../lib/toast";
+import { KONAMI, useKeySequence } from "./eggs/keys";
 import { EASE } from "./motion";
-
-const KONAMI = [
-  "arrowup",
-  "arrowup",
-  "arrowdown",
-  "arrowdown",
-  "arrowleft",
-  "arrowright",
-  "arrowleft",
-  "arrowright",
-  "b",
-  "a",
-];
 
 declare global {
   interface Window {
@@ -24,9 +13,15 @@ declare global {
   }
 }
 
+/** Root-level animations that must not overlap each other. */
+const BUSY = ["barrel", "flip", "shake"];
+
+const motionOff = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /**
  * Ambient client effects: styled console greeting, konami overdrive,
- * barrel roll listener, and the global toast.
+ * barrel roll, flip and shake listeners, and the global toast.
  */
 export function Fx() {
   const reduced = useReducedMotion();
@@ -37,60 +32,59 @@ export function Fx() {
     if (window.__chesenHello) return;
     window.__chesenHello = true;
     console.log(
-      `%c ${profile.domain} %c built by hand, no template %c`,
+      `%c ${profile.domain} %c ${eggs.console.tagline} %c`,
       "background:#eb8937;color:#17120e;font-weight:bold;padding:2px 8px;border-radius:999px 0 0 999px;",
       "background:#1c1815;color:#f2ede6;padding:2px 8px;border-radius:0 999px 999px 0;",
       "",
     );
     console.log(
-      `curious how this site is built? ${socials.github.url}\n⌘K works. so does ↑↑↓↓←→←→BA.`,
+      [
+        `curious how this site is built? ${socials.github.url}`,
+        ...eggs.console.hints,
+      ].join("\n"),
     );
   }, []);
 
   // konami → single-hue green overdrive accent (K7)
-  useEffect(() => {
-    let progress = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const onKey = (e: KeyboardEvent) => {
-      const key = e.key.toLowerCase();
-      progress =
-        key === KONAMI[progress] ? progress + 1 : key === KONAMI[0] ? 1 : 0;
-      if (progress === KONAMI.length) {
-        progress = 0;
-        document.documentElement.setAttribute("data-overdrive", "");
-        window.dispatchEvent(
-          new CustomEvent("chesen:toast", {
-            detail: "overdrive active for 8s.",
-          }),
-        );
-        clearTimeout(timer);
-        timer = setTimeout(
-          () => document.documentElement.removeAttribute("data-overdrive"),
-          8000,
-        );
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      clearTimeout(timer);
-    };
+  const overdriveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const overdrive = useCallback(() => {
+    document.documentElement.setAttribute("data-overdrive", "");
+    toast("overdrive active for 8s.");
+    clearTimeout(overdriveTimer.current);
+    overdriveTimer.current = setTimeout(
+      () => document.documentElement.removeAttribute("data-overdrive"),
+      8000,
+    );
   }, []);
+  useKeySequence(KONAMI, overdrive);
+  useEffect(() => () => clearTimeout(overdriveTimer.current), []);
 
-  // barrel roll
+  // barrel roll, flip, shake: one at a time on #site-root
   useEffect(() => {
-    const onBarrel = () => {
+    const play = (cls: string) => {
       const root = document.getElementById("site-root");
-      if (!root || root.classList.contains("barrel")) return;
-      root.classList.add("barrel");
-      root.addEventListener(
-        "animationend",
-        () => root.classList.remove("barrel"),
-        { once: true },
-      );
+      if (!root || BUSY.some((c) => root.classList.contains(c))) return;
+      root.classList.add(cls);
+      root.addEventListener("animationend", () => root.classList.remove(cls), {
+        once: true,
+      });
+    };
+    const onBarrel = () => play("barrel");
+    const onFlip = () => {
+      if (motionOff()) toast(eggs.palette.flipSkipped);
+      else play("flip");
+    };
+    const onShake = () => {
+      if (!motionOff()) play("shake");
     };
     window.addEventListener("chesen:barrel", onBarrel);
-    return () => window.removeEventListener("chesen:barrel", onBarrel);
+    window.addEventListener("chesen:flip", onFlip);
+    window.addEventListener("chesen:shake", onShake);
+    return () => {
+      window.removeEventListener("chesen:barrel", onBarrel);
+      window.removeEventListener("chesen:flip", onFlip);
+      window.removeEventListener("chesen:shake", onShake);
+    };
   }, []);
 
   // toast

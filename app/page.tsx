@@ -1,6 +1,7 @@
 import { About, Claim } from "./components/About";
 import { CommandPalette } from "./components/CommandPalette";
 import { Contact } from "./components/Contact";
+import { Eggs } from "./components/eggs/Eggs";
 import { Fx } from "./components/Fx";
 import { Hero } from "./components/Hero";
 import { ModeGate } from "./components/ModeGate";
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
         <CommandPalette />
         <Fx />
+        <Eggs />
       </div>
     </ModeGate>
   );

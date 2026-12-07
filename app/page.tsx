@@ -1,7 +1,7 @@
 import { About, Claim } from "./components/About";
 import { CommandPalette } from "./components/CommandPalette";
 import { Contact } from "./components/Contact";
-import { Eggs } from "./components/eggs/Eggs";
+import { LazyEggs } from "./components/eggs/LazyEggs";
 import { PrintFooter, PrintHeader, PrintSheet } from "./components/eggs/Print";
 import { Fx } from "./components/Fx";
 import { Hero } from "./components/Hero";
@@ -28,7 +28,7 @@ export default function Home() {
         <PrintFooter />
         <CommandPalette />
         <Fx />
-        <Eggs />
+        <LazyEggs />
       </div>
     </ModeGate>
   );

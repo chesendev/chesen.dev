@@ -614,6 +614,10 @@
   border-radius: 12px;
 }
 
+.foot__heart {
+  color: var(--color-accent);
+}
+
 .mark-link:hover {
   --mark-core: var(--color-ink);
 }

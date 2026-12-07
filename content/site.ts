@@ -74,6 +74,22 @@ export const projects: Project[] = [
     // TODO(owner): write this one yourself.
     learned: "TODO",
   },
+  {
+    index: "03",
+    name: "iMirror",
+    status: "just started",
+    stack: ".NET 8 · WPF · Direct3D 11",
+    link: {
+      label: "github.com/chesendev/iMirror",
+      url: "https://github.com/chesendev/iMirror",
+    },
+    problem:
+      "Mirroring an iPhone screen to a Windows 11 PC over the air, with an app that stays light.",
+    approach:
+      "A lightweight, macOS-inspired Windows 11 app built with .NET 8 and WPF, drawing the mirrored frames with Direct3D 11.",
+    // TODO(owner): write this one yourself.
+    learned: "TODO",
+  },
 ];
 
 export const about = {
@@ -116,6 +132,7 @@ export const about = {
 
 export const now = [
   "GDG İzmir social media team. Staffed DevFest İzmir'26 in December.",
+  "Avalanche Team1 collaborator, contributing to the ecosystem.",
   "Learning C# by writing it myself: an 8-week C# track plus a .NET-adapted AI engineering roadmap, with CS50 alongside.",
   "Experimenting with AI agents and a local LLM setup.",
   "Computer Science at Dokuz Eylül, year one.",
@@ -123,8 +140,11 @@ export const now = [
 
 export const nowUpdated = "updated Dec 2026";
 
-// Footer line.
-export const colophon = "Designed and built from zero.";
+// Footer line, split around the heart.
+export const colophon = {
+  before: "Designed and built with",
+  after: "by Chesen, no template.",
+} as const;
 
 export const nav = [
   { href: "#work", label: "Work" },

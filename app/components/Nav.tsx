@@ -8,7 +8,7 @@ export function Nav() {
     <header className="slab">
       <div className="slab__row">
         <a href="#top" aria-label="Home" className="mark-link">
-          <Mark size={36} />
+          <Mark size={36} tile={false} />
         </a>
 
         <nav aria-label="Primary">

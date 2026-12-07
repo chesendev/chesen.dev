@@ -115,8 +115,8 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 25%, transparent);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   :focus-visible {

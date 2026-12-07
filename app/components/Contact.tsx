@@ -55,7 +55,9 @@ export function Contact() {
           </div>
 
           <p className="foot__small">
-            © <span className="num">{year}</span> {profile.name}. {colophon}
+            © <span className="num">{year}</span> {profile.name}. {colophon.before}{" "}
+            <span className="foot__heart" aria-label="love">♥</span>{" "}
+            {colophon.after}
           </p>
         </div>
       </div>

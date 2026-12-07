@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { installConsoleApi } from "./consoleApi";
+import { Transport } from "./Transport";
 
 /** Mounts every small hidden touch of the public site. */
 export function Eggs() {
@@ -9,5 +10,5 @@ export function Eggs() {
     installConsoleApi();
   }, []);
 
-  return null;
+  return <Transport />;
 }

@@ -1011,7 +1011,7 @@
 .idle {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: var(--z-modal);
   background: color-mix(in oklab, var(--color-paper) 88%, transparent);
 }
 

@@ -1,10 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import { colophon, profile, socials } from "../../content/site";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { colophon, eggs, profile, socials } from "../../content/site";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
+  const [greet, setGreet] = useState(0);
+  const reduced = useReducedMotion();
+  const greeting = eggs.greetings[greet];
+
+  // hidden palette commands pick a language directly
+  useEffect(() => {
+    const onGreet = (e: Event) => {
+      const i = eggs.greetings.findIndex(
+        (g) => g.lang === (e as CustomEvent<string>).detail,
+      );
+      if (i >= 0) setGreet(i);
+    };
+    window.addEventListener("chesen:greet", onGreet);
+    return () => window.removeEventListener("chesen:greet", onGreet);
+  }, []);
   const year = new Date().getFullYear();
 
   const copyEmail = async () => {
@@ -21,7 +37,27 @@ export function Contact() {
     <footer className="foot" id="contact">
       <div className="site-container">
         <div className="foot__inner">
-          <p className="foot__statement">Say hello.</p>
+          <p className="foot__statement">
+            <button
+              type="button"
+              className="foot__greet"
+              onClick={() => setGreet((g) => (g + 1) % eggs.greetings.length)}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={greeting.lang}
+                  lang={greeting.lang}
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduced ? { opacity: 1 } : { opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.16 }}
+                >
+                  {greeting.text}
+                </motion.span>
+              </AnimatePresence>
+              <span className="sr-only">, {eggs.greetingButton}</span>
+            </button>
+          </p>
 
           <div className="foot__mail">
             <a className="foot__address" href={`mailto:${profile.email}`}>

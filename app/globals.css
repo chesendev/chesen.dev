@@ -677,6 +677,17 @@
   color: var(--color-ink);
 }
 
+.foot__greet {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+}
+
+.foot__greet:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
 .foot__mail {
   display: flex;
   align-items: center;

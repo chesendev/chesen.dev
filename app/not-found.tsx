@@ -1,13 +1,14 @@
 import Link from "next/link";
+import { eggs } from "../content/site";
 import { ModeGate } from "./components/ModeGate";
+import { DotnetError } from "./components/eggs/DotnetError";
 
 export default function NotFound() {
   return (
     <ModeGate view="not-found">
       <main className="notfound site-container">
-        <p className="notfound__code num">404</p>
-        <h1>this route doesn&rsquo;t exist.</h1>
-        <p className="lead">Whatever was here either moved or never was.</p>
+        <DotnetError />
+        <h1>{eggs.notFound.human}</h1>
         <div className="actions">
           <Link href="/" className="btn btn--primary">
             back home

@@ -910,20 +910,27 @@
   padding-block: var(--space-2xl);
 }
 
-.notfound__code {
-  font: 300 var(--text-display) / 0.9 var(--font-display);
-  color: var(--color-accent);
+.dotnet {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font: 400 var(--text-sm) / 1.6 var(--font-outlier);
+  white-space: pre;
+}
+
+.dotnet code {
+  font: inherit;
 }
 
 .notfound h1 {
-  font-size: var(--text-section);
-  line-height: 1.05;
-  text-transform: lowercase;
-  max-width: 18ch;
-}
-
-.notfound .lead {
-  margin-bottom: var(--space-md);
+  font: 400 var(--text-md) / 1.5 var(--font-body);
+  letter-spacing: 0;
+  color: var(--color-muted);
 }
 
 /* Easter egg: barrel roll. Fixed nav rides along — that's the joke. */

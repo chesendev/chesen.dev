@@ -994,6 +994,33 @@
   pointer-events: none;
 }
 
+/* idle screen */
+.idle {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+}
+
+.idle__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.idle[data-still] .idle__mark {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media print {
+  .idle {
+    display: none;
+  }
+}
+
 /* 404 page */
 .notfound {
   min-height: 100svh;

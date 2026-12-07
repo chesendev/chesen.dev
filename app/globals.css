@@ -926,8 +926,44 @@
   animation: barrel 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
+/* Easter egg: flip. Half a turn, a held beat, then back. */
+@keyframes flip {
+  0% {
+    transform: rotate(0deg);
+  }
+  10.5%,
+  89.5% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.flip {
+  animation: flip 3.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Easter egg: a short head-shake for commands that should not run. */
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.shake {
+  animation: shake 0.36s ease-in-out 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .barrel {
+  .barrel,
+  .flip,
+  .shake {
     animation: none;
   }
 }

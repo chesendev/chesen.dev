@@ -187,12 +187,12 @@ export const eggs = {
     flipSkipped: "flip skipped (reduced motion).",
     deutsch: "Ich lerne noch. 🙂",
   },
-  /** Contact heading, cycled by clicking it. `ku` needs a native check. */
+  /** Contact heading, cycled by clicking it. */
   greetings: [
     { lang: "en", text: "Say hello." },
     { lang: "tr", text: "Merhaba de." },
     { lang: "de", text: "Sag hallo." },
-    { lang: "ku", text: "Silav bike." }, // VERIFY
+    { lang: "ku", text: "Silavekê bide." },
   ],
   greetingButton: "say hello in another language",
   notFound: {

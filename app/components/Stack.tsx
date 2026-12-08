@@ -19,15 +19,25 @@ export function Stack() {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
 
-      <div className="kit__langs">
-        <h3>Languages</h3>
-        {about.languages.map((lang) => (
-          <p key={lang.name}>
-            <span>{lang.name}</span> {lang.level}
-          </p>
-        ))}
-      </div>
+/** Sits under the log, so the two short lists share the left column. */
+export function Languages() {
+  return (
+    <div className="kit__langs">
+      <h3>Languages</h3>
+      {about.languages.map((lang) => (
+        <p key={lang.name}>
+          <span>{lang.name}</span>{" "}
+          <em
+            className={`kit__level${lang.level === "native" ? " is-native" : ""}`}
+          >
+            {lang.level}
+          </em>
+        </p>
+      ))}
     </div>
   );
 }

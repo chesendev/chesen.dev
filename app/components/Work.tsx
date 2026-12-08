@@ -40,16 +40,11 @@ export function Work() {
             <dl className="case__rows">
               {FACETS.map((facet) => {
                 const value = project[facet.key];
+                if (!value) return null;
                 return (
                   <div key={facet.key}>
                     <dt>{facet.label}</dt>
-                    <dd>
-                      {facet.key === "learned" && value === "TODO" ? (
-                        <span className="todo">{value}</span>
-                      ) : (
-                        value
-                      )}
-                    </dd>
+                    <dd>{value}</dd>
                   </div>
                 );
               })}

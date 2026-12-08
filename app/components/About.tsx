@@ -1,5 +1,5 @@
 import { about } from "../../content/site";
-import { Stack } from "./Stack";
+import { Languages, Stack } from "./Stack";
 
 export function Claim() {
   return (
@@ -26,6 +26,7 @@ export function About() {
             </li>
           ))}
         </ol>
+        <Languages />
       </div>
 
       <Stack />

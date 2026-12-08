@@ -43,9 +43,9 @@ onayladığı ekran görüntüleri: `mockup/shots/`.
   as résumé keywords." (`about.paragraphs`'tan).
 - **Work:** `projects` dizisi. Sol sütunda proje adı (büyük), varsa `status` rozeti, teknolojiler
   hap olarak (`stack` dizgesi ` · ` ile bölünür), varsa bağlantı. Sağda problem / approach /
-  learned satırları. `learned === "TODO"` ise görünür bir TODO işareti (kullanıcı yazacak).
-- **Log + stack:** solda `about.log` (yıl + kayıt), sağda `about.stack` tablosu (ilk satır
-  turuncu) ve altında Languages paneli (iki sütun).
+  learned satırları. `learned` boşsa satır hiç gösterilmez (kullanıcı kararı, 8 Aralık 2026).
+- **Log + stack:** solda `about.log` (yıl + kayıt) ve altında Languages (satırlar, seviye
+  etiketi; native turuncu), sağda `about.stack` tablosu (ilk satır turuncu).
 - **Footer (statement):** `say hello.` çok büyük; altında e-posta adresi büyük turuncu link +
   `copy` düğmesi (mevcut kopyalama mantığı korunur); GitHub, LinkedIn; en altta
   `© yıl isim. {colophon}`.

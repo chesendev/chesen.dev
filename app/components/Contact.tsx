@@ -1,8 +1,24 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
-import { colophon, eggs, profile, socials } from "../../content/site";
+import {
+  actions,
+  colophon,
+  eggs,
+  profile,
+  socials,
+} from "../../content/site";
+import { GithubIcon, LinkedinIcon } from "./icons";
+
+const links = [
+  { ...socials.github, icon: GithubIcon },
+  { ...socials.linkedin, icon: LinkedinIcon },
+];
+
+// "https://www.linkedin.com/in/x" -> "linkedin.com/in/x"
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -64,31 +80,44 @@ export function Contact() {
               {profile.email}
             </a>
             <button
-              className="btn btn--secondary"
+              className={`btn btn--secondary btn--copy${copied ? " is-done" : ""}`}
               type="button"
               onClick={copyEmail}
-              aria-label={`Copy email address: ${profile.email}`}
+              aria-label={`${actions.copyLabel}: ${profile.email}`}
             >
-              {copied ? "copied" : "copy"}
+              {copied ? (
+                <Check className="btn__icon" aria-hidden="true" />
+              ) : (
+                <Copy className="btn__icon" aria-hidden="true" />
+              )}
+              {copied ? actions.copied : actions.copy}
             </button>
+            <span className="sr-only" role="status" aria-live="polite">
+              {copied ? actions.copied : ""}
+            </span>
           </div>
 
-          <div className="foot__links">
-            <a
-              href={socials.github.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {socials.github.label}
-            </a>
-            <a
-              href={socials.linkedin.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {socials.linkedin.label}
-            </a>
-          </div>
+          <ul className="foot__links">
+            {links.map(({ label, url, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  className="social"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="social__icon">
+                    <Icon />
+                  </span>
+                  <span className="social__text">
+                    <span className="social__label">{label}</span>
+                    <span className="social__url">{bare(url)}</span>
+                  </span>
+                  <ArrowUpRight className="social__arrow" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <p className="foot__small">
             © <span className="num">{year}</span> {profile.name}. {colophon.before}{" "}

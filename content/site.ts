@@ -45,7 +45,8 @@ export type Project = {
   status?: string;
   problem: string;
   approach: string;
-  learned: string;
+  /** Optional: the row is left out until there is something to say. */
+  learned?: string;
 };
 
 export const projects: Project[] = [
@@ -73,8 +74,6 @@ export const projects: Project[] = [
       "Information on a subject is scattered across books, archives and articles, and most summaries never say where a claim came from. I wanted a store where every record carries its source.",
     approach:
       "A topic-agnostic engine: entities, events and their relationships modelled in PostgreSQL through EF Core, served by an ASP.NET Core Web API, with an admin flow where every record is verified by hand and content is kept in multiple languages. Next: pgvector embeddings and a RAG assistant that answers only with citations. The first dataset is private; a public demo will use a neutral topic.",
-    // TODO(owner): write this one yourself.
-    learned: "TODO",
   },
   {
     index: "03",
@@ -89,32 +88,16 @@ export const projects: Project[] = [
       "Mirroring an iPhone screen to a Windows 11 PC over the air, with an app that stays light.",
     approach:
       "A lightweight, macOS-inspired Windows 11 app built with .NET 8 and WPF, drawing the mirrored frames with Direct3D 11.",
-    // TODO(owner): write this one yourself.
-    learned: "TODO",
   },
 ];
 
 export const about = {
   claim: "Fundamentals practiced daily, not collected as résumé keywords.",
-  paragraphs: [
-    "I'm studying Computer Science at Dokuz Eylül University in İzmir — the 2025–2030 run, start to finish. The focus is simple: C#/.NET fundamentals practiced daily, not collected as résumé keywords.",
-  ],
   languages: [
     { name: "Kurdish", level: "native" },
     { name: "Turkish", level: "native" },
     { name: "English", level: "upper-intermediate" },
     { name: "German", level: "learning" },
-  ],
-  toolbox: [
-    "C# / .NET",
-    "Java",
-    "C++",
-    "Python",
-    "TypeScript",
-    "SQL",
-    "Git & GitHub",
-    "Avalanche",
-    "Photoshop",
   ],
   log: [
     { year: "2026", entry: "DevFest İzmir'26, staff" },
@@ -123,12 +106,15 @@ export const about = {
     { year: "2026", entry: "ODTÜ Blockchain Days, attendee" },
     { year: "2025", entry: "DevFest Istanbul, attendee" },
   ],
-  // Grouped stack read by the redesign; the flat toolbox above goes with the old About.
+  // Grouped by what it is used for; every item also appears in a project or in now.
   stack: [
-    { group: "Core", items: "C# / .NET", note: "8-week C# track, written by hand" },
-    { group: "This site", items: "TypeScript, Next.js, Tailwind CSS", note: "built and deployed from zero" },
-    { group: "Also written", items: "Java, C++, Python, SQL" },
-    { group: "Tools", items: "Git & GitHub, Photoshop" },
+    { group: "Backend", items: "C#, ASP.NET Core, EF Core", note: "8-week C# track, written by hand" },
+    { group: "Data", items: "PostgreSQL, SQL", note: "pgvector planned" },
+    { group: "AI", items: "AI agents, local LLMs", note: "RAG with citations next" },
+    { group: "Web", items: "TypeScript, Next.js, Tailwind CSS", note: "this site, built and deployed from zero" },
+    { group: "Desktop", items: ".NET 8, WPF, Direct3D 11", note: "iMirror" },
+    { group: "Also", items: "Java, C++, Python" },
+    { group: "Tools", items: "Git & GitHub, GitHub Actions, Photoshop" },
   ],
 } as const;
 
@@ -141,6 +127,15 @@ export const now = [
 ] as const;
 
 export const nowUpdated = "updated Dec 2026";
+
+// Button and link labels.
+export const actions = {
+  emailMe: "email me",
+  github: "github",
+  copy: "copy",
+  copied: "copied",
+  copyLabel: "Copy email address",
+} as const;
 
 // Footer line, split around the heart.
 export const colophon = {
@@ -187,12 +182,12 @@ export const eggs = {
     flipSkipped: "flip skipped (reduced motion).",
     deutsch: "Ich lerne noch. 🙂",
   },
-  /** Contact heading, cycled by clicking it. `ku` needs a native check. */
+  /** Contact heading, cycled by clicking it. */
   greetings: [
     { lang: "en", text: "Say hello." },
     { lang: "tr", text: "Merhaba de." },
     { lang: "de", text: "Sag hallo." },
-    { lang: "ku", text: "Silav bike." }, // VERIFY
+    { lang: "ku", text: "Silavekê bide." },
   ],
   greetingButton: "say hello in another language",
   notFound: {

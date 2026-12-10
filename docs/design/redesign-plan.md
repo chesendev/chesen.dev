@@ -9,8 +9,8 @@ Antigravity'ye verilen son prompt: [`antigravity-next.md`](antigravity-next.md).
 ## 1. Amaç
 
 Ziyaretçi siteye girip birkaç saniye içinde şunu anlamalı: **Mehdi (Chesen), Dokuz Eylül
-Üniversitesi Bilgisayar Bilimleri birinci sınıf öğrencisi (2025 to 2030); C#/.NET backend
-öğreniyor, hedefi fintech ve yapay zekâ entegrasyonu; öğrendiğini açıkta yapıyor.** Sayfanın tek
+Üniversitesi Bilgisayar Bilimleri birinci sınıf öğrencisi (2025 to 2030); Java ve Spring Boot ile
+backend öğreniyor; öğrendiğini açıkta yapıyor.** Sayfanın tek
 eylemi: e-posta yazmak.
 
 Eski sitenin sorunları (Hallmark önce kaydı): öğrenme yolu 10–12 px mono bir listeye gömülü;

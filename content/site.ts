@@ -69,11 +69,11 @@ export const projects: Project[] = [
     index: "02",
     name: "Source-based knowledge graph",
     status: "in progress · private repository",
-    stack: "ASP.NET Core Web API · EF Core · PostgreSQL",
+    stack: "ASP.NET Core Web API · EF Core · PostgreSQL · pgvector (planned)",
     problem:
       "Information on a subject is scattered across books, archives and articles, and most summaries never say where a claim came from. I wanted a store where every record carries its source.",
     approach:
-      "A topic-agnostic engine: entities, events and their relationships modelled in PostgreSQL through EF Core, served by an ASP.NET Core Web API, with an admin flow where every record is verified by hand and content is kept in multiple languages. The first dataset is private; a public demo will use a neutral topic.",
+      "A topic-agnostic engine: entities, events and their relationships modelled in PostgreSQL through EF Core, served by an ASP.NET Core Web API, with an admin flow where every record is verified by hand and content is kept in multiple languages. Next: pgvector embeddings and a RAG assistant that answers only with citations. The first dataset is private; a public demo will use a neutral topic.",
   },
   {
     index: "03",
@@ -109,7 +109,7 @@ export const about = {
   // Grouped by what it is used for; every item also appears in a project or in now.
   stack: [
     { group: "Backend", items: "Java, Spring Boot", note: "learning now, written by hand" },
-    { group: "Data", items: "PostgreSQL, SQL" },
+    { group: "Data", items: "PostgreSQL, SQL", note: "pgvector planned" },
     { group: "Testing", items: "JUnit 5, Testcontainers" },
     { group: "Web", items: "TypeScript, Next.js, Tailwind CSS", note: "this site, built and deployed from zero" },
     { group: "Also", items: "C#/.NET, WPF, C++, Python", note: "iMirror and the knowledge graph" },

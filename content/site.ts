@@ -19,14 +19,14 @@ export const profile = {
   positioning:
     "Computer science student, building my backend foundations in public.",
   supporting:
-    "Java and Spring Boot backend at the core, aimed at fintech. Computer Science at Dokuz Eylül University, one repo at a time.",
-  subline: "Java and Spring Boot backend at the core, aimed at fintech.",
+    "Java and Spring Boot backend at the core. Computer Science at Dokuz Eylül University, one repo at a time.",
+  subline: "Java and Spring Boot backend at the core.",
   education: "Dokuz Eylül University, Computer Science, 2025 to 2030",
   availability: "Available for collaboration",
   location: "İzmir, Türkiye",
   email: "hello@chesen.dev",
   description:
-    "Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. Java and Spring Boot backend at the core, aimed at fintech.",
+    "Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. Java and Spring Boot backend at the core.",
 } as const;
 
 /**
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     index: "03",
     name: "iMirror",
     status: "just started",
-    stack: ".NET 8 · WPF · Direct3D 11",
+    stack: ".NET 10 · WPF · Direct3D 11",
     link: {
       label: "github.com/chesendev/iMirror",
       url: "https://github.com/chesendev/iMirror",
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     problem:
       "Mirroring an iPhone screen to a Windows 11 PC over the air, with an app that stays light.",
     approach:
-      "A lightweight, macOS-inspired Windows 11 app built with .NET 8 and WPF, drawing the mirrored frames with Direct3D 11.",
+      "A lightweight, macOS-inspired Windows 11 app built with .NET 10 and WPF, drawing the mirrored frames with Direct3D 11.",
   },
 ];
 

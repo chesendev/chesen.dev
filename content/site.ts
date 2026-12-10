@@ -29,6 +29,17 @@ export const profile = {
     "Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. Java and Spring Boot backend at the core, aimed at fintech.",
 } as const;
 
+/**
+ * Maintenance mode. `on: true` swaps the home page for a single screen while
+ * the site is being reworked; `false` brings the full site back as it was.
+ */
+export const maintenance = {
+  on: true,
+  status: "under maintenance",
+  heading: "rebuilding, back soon.",
+  body: "A lot is changing on this site right now. Email still works in the meantime.",
+} as const;
+
 export const socials = {
   github: { label: "GitHub", url: "https://github.com/chesendev" },
   linkedin: {

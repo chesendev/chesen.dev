@@ -10,7 +10,7 @@
 
 Personal site of **Mehdi "Chesen" Osmanoğlu** — computer science student
 (Dokuz Eylül University, İzmir · 2025–2030). Java and Spring Boot at the core,
-aimed at fintech backend work.
+exploring blockchain along the way.
 
 ## Stack
 

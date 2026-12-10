@@ -34,7 +34,7 @@ export const profile = {
  * the site is being reworked; `false` brings the full site back as it was.
  */
 export const maintenance = {
-  on: true,
+  on: false,
   status: "under maintenance",
   heading: "rebuilding, back soon.",
   body: "A lot is changing on this site right now. Email still works in the meantime.",

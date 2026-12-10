@@ -1535,3 +1535,88 @@
     text-align: center;
   }
 }
+
+/* Maintenance: one screen while the site is reworked (content/site.ts → maintenance). */
+.maint {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+}
+
+.maint > .mark-link {
+  justify-self: start;
+}
+
+.maint__body {
+  align-self: center;
+  max-width: 44rem;
+}
+
+.maint h1 {
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  max-width: 12ch;
+  margin-bottom: var(--space-lg);
+}
+
+.maint__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule-2);
+  color: var(--color-ink-2);
+  font: 400 var(--text-sm) / 1.5 var(--font-outlier);
+}
+
+.maint__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: maint-pulse 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes maint-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.maint .actions {
+  flex-wrap: wrap;
+}
+
+.maint__small {
+  margin: 0;
+  color: var(--color-muted);
+  font: 400 var(--text-sm) / 1.5 var(--font-body);
+}
+
+.maint__small a {
+  color: var(--color-ink-2);
+  text-underline-offset: 3px;
+}
+
+.maint__small a:hover {
+  color: var(--color-accent);
+}
+
+.maint__small a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maint__pulse {
+    animation: none;
+  }
+}

@@ -36,13 +36,13 @@ const smooth = (): ScrollBehavior =>
 /** Commands that only answer to their exact name. */
 const HIDDEN: Command[] = [
   {
-    id: "egg-dotnet",
+    id: "egg-mvnw",
     group: "Actions",
-    label: "dotnet run",
+    label: "./mvnw spring-boot:run",
     hidden: true,
-    triggers: ["dotnet run"],
+    triggers: ["./mvnw spring-boot:run", "mvn spring-boot:run"],
     run: () => {
-      toast(eggs.palette.dotnet);
+      toast(eggs.palette.mvnw);
       setTimeout(() => emit("chesen:barrel"), 500);
     },
   },

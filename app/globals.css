@@ -1196,7 +1196,7 @@
   padding-block: var(--space-2xl);
 }
 
-.dotnet {
+.stacktrace {
   margin: 0;
   max-width: 100%;
   overflow-x: auto;
@@ -1209,7 +1209,7 @@
   white-space: pre;
 }
 
-.dotnet code {
+.stacktrace code {
   font: inherit;
 }
 

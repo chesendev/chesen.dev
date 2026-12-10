@@ -19,14 +19,14 @@ export const profile = {
   positioning:
     "Computer science student, building my backend foundations in public.",
   supporting:
-    "C#/.NET backend at the core, aimed at fintech and AI integration. Computer Science at Dokuz Eylül University, one repo at a time.",
-  subline: "C#/.NET backend at the core, aimed at fintech and AI integration.",
+    "Java and Spring Boot backend at the core, aimed at fintech. Computer Science at Dokuz Eylül University, one repo at a time.",
+  subline: "Java and Spring Boot backend at the core, aimed at fintech.",
   education: "Dokuz Eylül University, Computer Science, 2025 to 2030",
   availability: "Available for collaboration",
   location: "İzmir, Türkiye",
   email: "hello@chesen.dev",
   description:
-    "Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. C#/.NET backend at the core, aimed at fintech and AI integration.",
+    "Mehdi Osmanoğlu (Chesen), computer science student at Dokuz Eylül University. Java and Spring Boot backend at the core, aimed at fintech.",
 } as const;
 
 export const socials = {
@@ -108,21 +108,20 @@ export const about = {
   ],
   // Grouped by what it is used for; every item also appears in a project or in now.
   stack: [
-    { group: "Backend", items: "C#, ASP.NET Core, EF Core", note: "8-week C# track, written by hand" },
+    { group: "Backend", items: "Java, Spring Boot", note: "learning now, written by hand" },
     { group: "Data", items: "PostgreSQL, SQL", note: "pgvector planned" },
-    { group: "AI", items: "AI agents, local LLMs", note: "RAG with citations next" },
+    { group: "Testing", items: "JUnit 5, Testcontainers" },
     { group: "Web", items: "TypeScript, Next.js, Tailwind CSS", note: "this site, built and deployed from zero" },
-    { group: "Desktop", items: ".NET 8, WPF, Direct3D 11", note: "iMirror" },
-    { group: "Also", items: "Java, C++, Python" },
-    { group: "Tools", items: "Git & GitHub, GitHub Actions, Photoshop" },
+    { group: "Also", items: "C#/.NET, WPF, C++, Python", note: "iMirror and the knowledge graph" },
+    { group: "Tools", items: "Git & GitHub, GitHub Actions, Docker, Photoshop" },
   ],
 } as const;
 
 export const now = [
   "GDG İzmir social media team. Staffed DevFest İzmir'26 in December.",
   "Avalanche Team1 collaborator, contributing to the ecosystem.",
-  "Learning C# by writing it myself: an 8-week C# track plus a .NET-adapted AI engineering roadmap, with CS50 alongside.",
-  "Experimenting with AI agents and a local LLM setup.",
+  "Learning Java and Spring Boot by writing it myself, with PostgreSQL, Docker, JUnit 5 and Testcontainers alongside.",
+  "Practicing technical English every day.",
   "Computer Science at Dokuz Eylül, year one.",
 ] as const;
 
@@ -174,7 +173,7 @@ export const eggs = {
     ],
   },
   palette: {
-    dotnet: "Build succeeded. 0 Warning(s). 0 Error(s).",
+    mvnw: "BUILD SUCCESS. Started Application in 0.404 seconds.",
     blame: "it was me. every line.",
     sudo: "permission granted.",
     sudoBlocked: "permission granted. the email is in contact.",

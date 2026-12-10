@@ -173,7 +173,7 @@ export const eggs = {
     ],
   },
   palette: {
-    dotnet: "Build succeeded. 0 Warning(s). 0 Error(s).",
+    mvnw: "BUILD SUCCESS. Started Application in 0.404 seconds.",
     blame: "it was me. every line.",
     sudo: "permission granted.",
     sudoBlocked: "permission granted. the email is in contact.",

@@ -123,7 +123,6 @@ export const about = {
     { group: "Data", items: "PostgreSQL, SQL", note: "pgvector planned" },
     { group: "Testing", items: "JUnit 5, Testcontainers" },
     { group: "Web", items: "TypeScript, Next.js, Tailwind CSS", note: "this site, built and deployed from zero" },
-    { group: "Also", items: "C#/.NET, WPF, C++, Python", note: "iMirror and the knowledge graph" },
     { group: "Tools", items: "Git & GitHub, GitHub Actions, Docker, Photoshop" },
   ],
 } as const;
@@ -132,6 +131,7 @@ export const now = [
   "GDG İzmir social media team. Staffed DevFest İzmir'26 in December.",
   "Avalanche Team1 collaborator, contributing to the ecosystem.",
   "Learning Java and Spring Boot by writing it myself, with PostgreSQL, Docker, JUnit 5 and Testcontainers alongside.",
+  "Building the things I need or enjoy myself, with AI, automation and agents.",
   "Practicing technical English every day.",
   "Computer Science at Dokuz Eylül, year one.",
 ] as const;

@@ -9,8 +9,8 @@
 > and every word on the page lives in one typed content file.
 
 Personal site of **Mehdi "Chesen" Osmanoğlu** — computer science student
-(Dokuz Eylül University, İzmir · 2025–2030). C#/.NET at the core,
-exploring blockchain along the way.
+(Dokuz Eylül University, İzmir · 2025–2030). Java and Spring Boot at the core,
+aimed at fintech backend work.
 
 ## Stack
 

@@ -114,7 +114,7 @@ export function Work() {
                         )}
                       </div>
 
-                      <ul className="case__stack work__card-stack">
+                      <ul className="work__card-stack">
                         {stackItems.map((tech) => (
                           <li key={tech}>{tech}</li>
                         ))}

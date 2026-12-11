@@ -165,5 +165,6 @@ açık sorular.
 | 1 | bitti: kit, iki zemin ve iki font denemesi `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #22 → `glass` |
 | 2 | bitti: kabuk (GlassTabs + ⌘K + tema düğmesi, ember/daylight tema sistemi, yalnız kit fontları, `resetAfter={3000}`, düşük tint now kartı, sabit `@ui-sdk` sürümleri) `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #23 → `glass` |
 | 3 | bitti: bölümler (Work `GlassAccordion` + iMirror `GlassBadge`, Contact dil `GlassTabs`, kökte `GlassToaster` + `toast.success`, düz panellerle log/stack/languages, Hero `GlassActionButton` etiket hizalama) `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #24 → `glass` |
-| 4 | ⌘K → `GlassSearch` (sections/projects/commands/links katmanları, gizli egg komutları tam eşleşmeyle, Escape + odak geri dönüşü, kısayol uyumu) + overlay'deki bekleyen iş hazır (Antigravity); inceleme bekleniyor | `glass-4-search` |
-| 5–7 | bekliyor | — |
+| 4 | bitti: ⌘K → `GlassSearch` (sections/projects/commands/links katmanları, gizli egg komutları tam eşleşmeyle, Escape + odak geri dönüşü, kısayol uyumu) + overlay'deki bekleyen iş `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #25 → `glass` |
+| 5 | cila ve doğrulama: 404 (`Backdrop` + `GlassButton`), OG görseli (Cal Sans + Geist + ember), print-to-CV (tüm akordeon projeleri açık), egg'ler (`daylight` konami + `Discover` odak/buton), kullanılmayan `.case*` temizliği, ilk paket küçültme, Hallmark `--kept` + `compare.html`, WebGL kapalı / azaltılmış hareket / Lighthouse mobil doğrulaması hazır (Antigravity); inceleme bekleniyor | `glass-5-polish` |
+| 6–7 | bekliyor | — |

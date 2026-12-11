@@ -44,7 +44,7 @@ export function Fx() {
   const overdriveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const overdrive = useCallback(() => {
     document.documentElement.setAttribute("data-overdrive", "");
-    toast("overdrive active for 8s.");
+    toast(eggs.overdrive);
     clearTimeout(overdriveTimer.current);
     overdriveTimer.current = setTimeout(
       () => document.documentElement.removeAttribute("data-overdrive"),

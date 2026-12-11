@@ -114,6 +114,7 @@ export function Nav() {
 
         <GlassButton
           size="md"
+          data-palette-trigger=""
           className="w-10 !px-0"
           onClick={() => window.dispatchEvent(new Event("chesen:palette"))}
           aria-label={`${actions.openPalette} (${profile.handle})`}

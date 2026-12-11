@@ -1,11 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { eggs, profile, socials } from "../../content/site";
-import { toast } from "../lib/toast";
+import { useCallback, useEffect, useRef } from "react";
+import { GlassToaster, toast } from "@/components/liquid-glass/glass-toast";
+import { actions, eggs, profile, socials } from "../../content/site";
 import { KONAMI, useKeySequence } from "./eggs/keys";
-import { EASE } from "./motion";
 
 declare global {
   interface Window {
@@ -21,12 +19,9 @@ const motionOff = () =>
 
 /**
  * Ambient client effects: styled console greeting, konami overdrive,
- * barrel roll, flip and shake listeners, and the global toast.
+ * barrel roll, flip and shake listeners, and the root GlassToaster.
  */
 export function Fx() {
-  const reduced = useReducedMotion();
-  const [message, setMessage] = useState<string | null>(null);
-
   // console greeting — once per page load
   useEffect(() => {
     if (window.__chesenHello) return;
@@ -87,36 +82,5 @@ export function Fx() {
     };
   }, []);
 
-  // toast
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const onToast = (e: Event) => {
-      setMessage((e as CustomEvent<string>).detail);
-      clearTimeout(timer);
-      timer = setTimeout(() => setMessage(null), 2600);
-    };
-    window.addEventListener("chesen:toast", onToast);
-    return () => {
-      window.removeEventListener("chesen:toast", onToast);
-      clearTimeout(timer);
-    };
-  }, []);
-
-  return (
-    <AnimatePresence>
-      {message && (
-        <motion.div
-          role="status"
-          aria-live="polite"
-          initial={reduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-          transition={{ duration: 0.22, ease: EASE }}
-          className="toast"
-        >
-          {message}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+  return <GlassToaster aria-label={actions.notificationsLabel} />;
 }

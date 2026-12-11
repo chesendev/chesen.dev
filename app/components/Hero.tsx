@@ -3,8 +3,8 @@
 import { ArrowUpRight01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GlassActionButton, GlassButton } from "@/components/liquid-glass";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { actions, profile, socials } from "../../content/site";
-import { toast } from "../lib/toast";
 import { Now } from "./Now";
 
 export function Hero() {
@@ -16,7 +16,7 @@ export function Hero() {
     return navigator.clipboard
       .writeText(profile.email)
       .then(() => {
-        toast(actions.copied);
+        toast.success(actions.copied, { description: profile.email });
       })
       .catch((error) => {
         window.location.href = `mailto:${profile.email}`;

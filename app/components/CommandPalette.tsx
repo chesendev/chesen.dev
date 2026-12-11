@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { actions, eggs, nav, profile, socials } from "../../content/site";
 import { toggleTheme } from "../lib/theme";
-import { toast } from "../lib/toast";
 import { EASE } from "./motion";
 
 type Command = {
@@ -25,8 +25,8 @@ const emit = (name: string, detail?: unknown) =>
 function copyEmail(ok: string, blocked: string) {
   navigator.clipboard
     .writeText(profile.email)
-    .then(() => toast(ok))
-    .catch(() => toast(blocked));
+    .then(() => toast.success(ok, { description: profile.email }))
+    .catch(() => toast.error(blocked));
 }
 
 const smooth = (): ScrollBehavior =>

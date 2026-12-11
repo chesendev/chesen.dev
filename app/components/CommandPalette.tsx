@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { eggs, nav, profile, socials } from "../../content/site";
+import { actions, eggs, nav, profile, socials } from "../../content/site";
+import { toggleTheme } from "../lib/theme";
 import { toast } from "../lib/toast";
 import { EASE } from "./motion";
 
@@ -155,6 +156,13 @@ export function CommandPalette() {
         keywords: "mail contact reach hire",
         run: () =>
           copyEmail("Email copied.", "Clipboard blocked. Email is in contact."),
+      },
+      {
+        id: "toggle-theme",
+        group: "Actions",
+        label: actions.toggleTheme,
+        keywords: "theme dark light ember daylight appearance",
+        run: () => toggleTheme(),
       },
       {
         id: "barrel-roll",

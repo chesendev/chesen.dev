@@ -38,6 +38,7 @@ export function Hero() {
             icon={<HugeiconsIcon icon={Mail01Icon} />}
             pendingLabel={actions.copying}
             successLabel={actions.copied}
+            resetAfter={3000}
             onAction={copyEmail}
           >
             {actions.emailMe}

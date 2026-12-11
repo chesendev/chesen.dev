@@ -2,28 +2,7 @@
 
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import { profile } from "../../content/site";
-
-type BackdropVariant = "ember" | "daylight";
-type TypeVariant = "kit" | "current";
-
-function readVariants(): { bg: BackdropVariant; type: TypeVariant } {
-  const params = new URLSearchParams(window.location.search);
-  const bgParam = params.get("bg");
-  const typeParam = params.get("type");
-  return {
-    bg: bgParam === "daylight" ? "daylight" : "ember",
-    type: typeParam === "current" ? "current" : "kit",
-  };
-}
-
-function applyVariants() {
-  const { bg, type } = readVariants();
-  const root = document.documentElement;
-  root.dataset.backdrop = bg;
-  root.dataset.type = type;
-  // Syncs document color-scheme and notifies Liquid Glass MutationObserver (`style`).
-  root.style.colorScheme = bg === "daylight" ? "light" : "dark";
-}
+import { applyTheme, resolveTheme } from "../lib/theme";
 
 function subscribeVisibility(onStoreChange: () => void) {
   document.addEventListener("visibilitychange", onStoreChange);
@@ -50,8 +29,8 @@ export function Backdrop() {
   );
 
   useIsomorphicLayoutEffect(() => {
-    applyVariants();
-    const onPopState = () => applyVariants();
+    applyTheme(resolveTheme(), false);
+    const onPopState = () => applyTheme(resolveTheme(), false);
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);

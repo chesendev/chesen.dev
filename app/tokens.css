@@ -77,10 +77,10 @@
   --display-weight: 400;
 
   /* Ember backdrop radial gradient blobs and low-contrast background type */
-  --backdrop-blob-1: oklch(72% 0.17 52 / 0.36);
-  --backdrop-blob-2: oklch(48% 0.13 44 / 0.34);
-  --backdrop-blob-3: oklch(42% 0.17 28 / 0.3);
-  --backdrop-blob-4: oklch(60% 0.14 55 / 0.24);
+  --backdrop-blob-1: oklch(72% 0.17 52 / 0.44);
+  --backdrop-blob-2: oklch(48% 0.13 44 / 0.36);
+  --backdrop-blob-3: oklch(42% 0.17 28 / 0.32);
+  --backdrop-blob-4: oklch(60% 0.14 55 / 0.26);
   --backdrop-type: oklch(94% 0.012 70 / 0.06);
 
   /* Konami overdrive single-hue green accent tokens (K7) */
@@ -94,15 +94,6 @@
   --mark-dot: var(--color-muted);
   --mark-core: var(--color-accent);
   --mark-ray: var(--color-accent);
-}
-
-:root[data-type="current"] {
-  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-onest), ui-sans-serif, sans-serif;
-  --font-ui: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --tracking-display: -0.03em;
-  --display-weight: 500;
 }
 
 :root[data-backdrop="daylight"] {

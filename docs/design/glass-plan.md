@@ -93,8 +93,8 @@ Cam düğmeler arası en az 8 px (6 px altında birbirine erir).
 
 | No | Soru | Karar |
 |---|---|---|
-| G1 | Zemin | ember ve daylight ayrı ayrı denenir; seçim Faz 1 sonunda |
-| G2 | Font | kit (Cal Sans, Geist, Geist Mono) ve current denenir; seçim Faz 1 sonunda |
+| G1 | Zemin | **ikisi de** (açık/koyu tema): `ember` = koyu, `daylight` = açık; ilk açılışta `prefers-color-scheme`, nav tema düğmesi ve ⌘K `Toggle theme` ile değiştirilir, `localStorage` (`chesen:theme`) ile saklanır (`?bg=` geçici ekran görüntüsü geçersiz kılma) |
+| G2 | Font | **kit** (Cal Sans, Geist, Geist Mono); Outfit, Onest, JetBrains Mono ve `?type` kaldırıldı |
 | G3 | İş bölümü | Antigravity yazar; Claude orkestra eder ve inceler |
 | G4 | Ekstralar | ⌘K → GlassSearch, bir `sweepPage` geçişi (yeri yalnız `.overlay/AGENTS.md`'de), GitHub README görsellerinin yenilenmesi: üçü de var |
 | G5 | Dil | İngilizce (değişmedi) |
@@ -162,5 +162,6 @@ açık sorular.
 | Faz | Durum | PR |
 |---|---|---|
 | 0 | plan ve skill yazıldı (Claude) | `docs/glass-plan` |
-| 1 | kit, iki zemin (ember/daylight), iki font (kit/current), hero + now cam önizleme ve 12 ekran görüntüsü hazır (Antigravity); inceleme ve kullanıcı seçimi bekleniyor | `glass-1-kit` |
-| 2–7 | bekliyor | — |
+| 1 | bitti: kit, iki zemin ve iki font denemesi `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #22 → `glass` |
+| 2 | kabuk (GlassTabs + ⌘K + tema düğmesi, ember/daylight tema sistemi, yalnız kit fontları, `resetAfter={3000}`, düşük tint now kartı, sabit `@ui-sdk` sürümleri) hazır (Antigravity); inceleme bekleniyor | `glass-2-shell` |
+| 3–7 | bekliyor | — |

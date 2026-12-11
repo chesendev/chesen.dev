@@ -146,6 +146,11 @@ export const actions = {
   copying: "copying",
   copied: "copied",
   copyLabel: "Copy email address",
+  switchToLight: "Switch to light theme",
+  switchToDark: "Switch to dark theme",
+  toggleTheme: "Toggle theme",
+  openPalette: "Open command palette",
+  navLabel: "Primary",
 } as const;
 
 // Footer line, split around the heart.

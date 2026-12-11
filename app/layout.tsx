@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Cal_Sans,
-  Geist,
-  Geist_Mono,
-  JetBrains_Mono,
-  Onest,
-  Outfit,
-} from "next/font/google";
+import { Cal_Sans, Geist, Geist_Mono } from "next/font/google";
 import { about, profile, socials } from "../content/site";
 import "./globals.css";
 
@@ -25,24 +18,6 @@ const geist = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const onest = Onest({
-  variable: "--font-onest",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -117,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${calSans.variable} ${geist.variable} ${geistMono.variable} ${outfit.variable} ${onest.variable} ${jetbrainsMono.variable}`}
+      className={`${calSans.variable} ${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -125,6 +100,12 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var m=localStorage.getItem('chesen:mode');if(m){var d=document.documentElement;d.dataset.mode=m;var l=localStorage.getItem('chesen:lang');if(l)d.lang=l;}}catch(e){}`,
+          }}
+        />
+        {/* restore ember/daylight theme before first paint — zero flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var p=new URLSearchParams(location.search).get('bg');var s='';try{s=localStorage.getItem('chesen:theme')||'';}catch(e){}var b=p==='daylight'||p==='ember'?p:s==='daylight'||s==='ember'?s:(matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'daylight':'ember');var d=document.documentElement;d.dataset.backdrop=b;d.style.colorScheme=b==='daylight'?'light':'dark';})();`,
           }}
         />
       </head>

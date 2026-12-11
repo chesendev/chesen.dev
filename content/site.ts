@@ -157,7 +157,6 @@ export const actions = {
   previousProject: "Previous project",
   nextProject: "Next project",
   closeProject: "Close project",
-  greetingLanguage: "Greeting language",
   notificationsLabel: "Notifications",
   close: "close",
 } as const;
@@ -232,7 +231,7 @@ export const eggs = {
     { lang: "en", text: "Say hello." },
     { lang: "tr", text: "Merhaba de." },
     { lang: "de", text: "Sag hallo." },
-    { lang: "ku", text: "Silavekê bide." },
+    { lang: "ku", text: "Silav bide." },
   ],
   greetingButton: "say hello in another language",
   notFound: {

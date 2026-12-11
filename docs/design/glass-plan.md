@@ -98,6 +98,7 @@ Cam düğmeler arası en az 8 px (6 px altında birbirine erir).
 | G3 | İş bölümü | Antigravity yazar; Claude orkestra eder ve inceler |
 | G4 | Ekstralar | ⌘K → GlassSearch, bir `sweepPage` geçişi (yeri yalnız `.overlay/AGENTS.md`'de), GitHub README görsellerinin yenilenmesi: üçü de var |
 | G5 | Dil | İngilizce (değişmedi) |
+| G6 | Contact dil seçimi | **sekmeler kaldırıldı** (11 Aralık 2026, yayından sonra): dil yalnız `say hello.` başlığına tıklayarak değişir; § 4'teki Contact `GlassTabs` satırı geçersiz |
 
 ## 6. Kurallar (önceki plandan devam, ek olarak)
 

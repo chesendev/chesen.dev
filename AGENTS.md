@@ -9,10 +9,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 Bu dosya repoda çalışan her ajan içindir (Antigravity, Claude Code ve diğerleri). Başlamadan
 önce sırayla oku:
 
-1. `docs/design/redesign-plan.md`: süren yeniden tasarım; kararlar, kurallar, fazlar, devir notu.
+1. `docs/design/glass-plan.md`: süren Liquid Glass sürümü; kararlar, fazlar, devir notu.
 2. `docs/design/antigravity-next.md`: Antigravity'ye verilen son görev.
-3. `docs/design/mockup/`: kullanıcının onayladığı tasarımın statik hâli.
-4. `.overlay/AGENTS.md` (varsa; git dışı, private): overlay'in notları ve bekleyen işler.
+3. `docs/design/redesign-plan.md`: yayındaki tasarımın kaydı ve kuralları (§ 4, § 5 hâlâ geçerli).
+4. `docs/design/mockup/`: yayındaki tasarımın statik hâli.
+5. `.claude/skills/liquid-glass/SKILL.md`: Liquid Glass UI kitinin skill'i (cam bileşen yazmadan önce).
+6. `.overlay/AGENTS.md` (varsa; git dışı, private): overlay'in notları ve bekleyen işler.
 
 ## Proje tek cümlede
 
@@ -41,4 +43,5 @@ npm run lint
   Bir ajan yazar, diğeri inceler; inceleme engel bırakmadıysa yazan birleştirir.
 - **Commit:** Conventional Commits (`feat:`, `fix:`, `refactor:`, `ci:`, `docs:`).
 - **Tasarım:** Hallmark (skill: `~/.agents/skills/hallmark`). Ayrıntılar ve sloplint komutu
-  planın § 5'inde.
+  `redesign-plan.md` § 5'te. Cam bileşenler: Liquid Glass UI skill'i; `components/liquid-glass/`
+  kitin kodudur, düzenlenmez.

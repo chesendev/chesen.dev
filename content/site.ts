@@ -54,6 +54,8 @@ export type Project = {
   stack: string;
   link?: { label: string; url: string };
   status?: string;
+  /** Single short word for GlassBadge (e.g. "New"). */
+  badge?: string;
   problem: string;
   approach: string;
   /** Optional: the row is left out until there is something to say. */
@@ -89,7 +91,7 @@ export const projects: Project[] = [
   {
     index: "03",
     name: "iMirror",
-    status: "just started",
+    badge: "New",
     stack: ".NET 10 · WPF · Direct3D 11",
     link: {
       label: "github.com/chesendev/iMirror",
@@ -143,8 +145,41 @@ export const actions = {
   emailMe: "email me",
   github: "github",
   copy: "copy",
+  copying: "copying",
   copied: "copied",
   copyLabel: "Copy email address",
+  switchToLight: "Switch to light theme",
+  switchToDark: "Switch to dark theme",
+  toggleTheme: "Toggle theme",
+  openPalette: "Open command palette",
+  navLabel: "Primary",
+  workLabel: "Projects",
+  previousProject: "Previous project",
+  nextProject: "Next project",
+  closeProject: "Close project",
+  greetingLanguage: "Greeting language",
+  notificationsLabel: "Notifications",
+  close: "close",
+} as const;
+
+// Command palette / GlassSearch labels and layer names.
+export const palette = {
+  label: "Command palette",
+  placeholder: "Search sections, projects, commands…",
+  empty: "No matching results.",
+  layers: {
+    sections: "Sections",
+    projects: "Projects",
+    commands: "Commands",
+    links: "Links",
+  },
+  items: {
+    top: "Top",
+    copyEmail: "Copy email",
+    copyEmailOk: "Email copied.",
+    copyEmailBlocked: "Clipboard blocked. Email is in contact.",
+    barrelRoll: "Do a barrel roll",
+  },
 } as const;
 
 // Footer line, split around the heart.
@@ -202,7 +237,9 @@ export const eggs = {
   greetingButton: "say hello in another language",
   notFound: {
     human: "this route doesn't exist.",
+    backHome: "back home",
   },
+  overdrive: "overdrive active for 8s.",
   print: {
     footer: "chesen.dev, printed from the site",
   },

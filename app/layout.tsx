@@ -1,22 +1,36 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Onest, Outfit } from "next/font/google";
+import {
+  Host_Grotesk,
+  Instrument_Serif,
+  Martian_Mono,
+  Schibsted_Grotesk,
+} from "next/font/google";
 import { about, profile, socials } from "../content/site";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const hostGrotesk = Host_Grotesk({
+  weight: "700",
+  variable: "--font-host-grotesk",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const onest = Onest({
-  variable: "--font-onest",
+const schibstedGrotesk = Schibsted_Grotesk({
+  variable: "--font-schibsted-grotesk",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const martianMono = Martian_Mono({
+  variable: "--font-martian-mono",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -91,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${onest.variable} ${jetbrainsMono.variable}`}
+      className={`${hostGrotesk.variable} ${schibstedGrotesk.variable} ${martianMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -99,6 +113,12 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var m=localStorage.getItem('chesen:mode');if(m){var d=document.documentElement;d.dataset.mode=m;var l=localStorage.getItem('chesen:lang');if(l)d.lang=l;}}catch(e){}`,
+          }}
+        />
+        {/* restore ember/daylight theme before first paint — zero flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var p=new URLSearchParams(location.search).get('bg');var s='';try{s=localStorage.getItem('chesen:theme')||'';}catch(e){}var b=p==='daylight'||p==='ember'?p:s==='daylight'||s==='ember'?s:(matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'daylight':'ember');var d=document.documentElement;d.dataset.backdrop=b;d.style.colorScheme=b==='daylight'?'light':'dark';})();`,
           }}
         />
       </head>

@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { eggs } from "../../../content/site";
+import { GlassButton } from "@/components/liquid-glass";
+import { actions, eggs } from "../../../content/site";
 import { interrailCaption } from "./consoleApi";
 
 /** A summer route as a line of stops. Esc or a click outside closes it. */
@@ -16,7 +17,7 @@ export default function Discover({ onClose }: { onClose: () => void }) {
     close.current?.focus();
     const done = () => {
       onClose();
-      document.querySelector<HTMLElement>(".slab .kbd")?.focus();
+      document.querySelector<HTMLElement>("[data-palette-trigger]")?.focus();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") done();
@@ -54,17 +55,20 @@ export default function Discover({ onClose }: { onClose: () => void }) {
       </ol>
       <div className="discover__foot">
         <p>{interrailCaption()}</p>
-        <button
+        <GlassButton
           ref={close}
-          type="button"
-          className="btn btn--secondary"
+          size="sm"
+          material="tinted"
+          className="bg-[var(--color-paper-3)] text-[var(--color-ink)]"
           onClick={() => {
             onClose();
-            document.querySelector<HTMLElement>(".slab .kbd")?.focus();
+            document
+              .querySelector<HTMLElement>("[data-palette-trigger]")
+              ?.focus();
           }}
         >
-          close
-        </button>
+          {actions.close}
+        </GlassButton>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ Başlangıç: 7 Aralık 2026. Plan bu dosyada; her faz ayrı bir dal ve ayrı bi
 **Antigravity** yazar, **Claude Code** PR'ları inceler (kullanıcı ikisini de çalıştırır; ortak
 kanal GitHub'dır). Yeni oturum: önce `git pull`, sonra § 9 (devir notu), sonra sıradaki faz.
 
-Antigravity'ye verilen son prompt: [`antigravity-next.md`](antigravity-next.md).
+Antigravity'ye verilen prompt ve raporu: [`antigravity-redesign-2026-12-07.md`](antigravity-redesign-2026-12-07.md).
 
 ## 1. Amaç
 

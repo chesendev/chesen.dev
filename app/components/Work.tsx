@@ -32,134 +32,126 @@ const splitStack = (stack: string) =>
 
 export function Work() {
   const [open, setOpen] = useState<string[]>([projects[0].index]);
-  const activeProject =
-    projects.find((project) => project.index === open[0]) ?? projects[0];
-  const activeStack = splitStack(activeProject.stack);
 
   return (
-    <section className="work site-container" id="work" aria-labelledby="work-title">
-      <div className="work__layout">
-        <div className="work__meta">
-          <h2 id="work-title">work</h2>
-          <div className="work__active">
-            <div className="work__active-head">
-              <span className="work__index">{activeProject.index}</span>
-              <p className="work__active-name">{activeProject.name}</p>
-            </div>
-            {activeProject.status && (
-              <p className="badge">{activeProject.status}</p>
-            )}
-            <ul className="case__stack">
-              {activeStack.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
-            {activeProject.link && (
-              <a
-                className="work__link"
-                href={activeProject.link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-print-bare=""
-              >
-                <span>{activeProject.link.label}</span>
-                <HugeiconsIcon
-                  icon={ArrowUpRight01Icon}
-                  className="size-4 shrink-0"
-                  aria-hidden="true"
-                />
-              </a>
-            )}
-          </div>
-        </div>
-
-        <GlassAccordion
-          value={open}
-          onValueChange={setOpen}
-          keepMounted
-          hiddenUntilFound
-          tint={0.5}
-          optics={ACCORDION_OPTICS}
-          className="work__accordion"
-        >
+    <section
+      className="work site-container"
+      id="work"
+      aria-labelledby="work-title"
+    >
+      <GlassAccordion
+        value={open}
+        onValueChange={setOpen}
+        keepMounted
+        hiddenUntilFound
+        tint={0.48}
+        optics={ACCORDION_OPTICS}
+        className="work__accordion"
+      >
+        <div className="work__bar">
+          <h2 id="work-title" className="work__title">
+            work
+          </h2>
           <div className="work__controls">
             <GlassAccordionPrevious aria-label={actions.previousProject} />
             <GlassAccordionNext aria-label={actions.nextProject} />
+            <GlassAccordionClose aria-label={actions.closeProject} />
           </div>
+        </div>
 
-          <GlassAccordionList aria-label={actions.workLabel} className="work__list">
-            {projects.map((project) => {
-              const stackItems = splitStack(project.stack);
-              return (
-                <GlassAccordionItem key={project.index} value={project.index}>
-                  <GlassAccordionTrigger className="work__trigger">
-                    <span>{project.name}</span>
-                    {project.badge && (
-                      <GlassBadge className="bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
-                        {project.badge}
-                      </GlassBadge>
-                    )}
-                  </GlassAccordionTrigger>
+        <GlassAccordionList
+          aria-label={actions.workLabel}
+          className="work__list"
+        >
+          {projects.map((project) => {
+            const stackItems = splitStack(project.stack);
+            const isOpen = open.includes(project.index);
+            const visibleFacets = FACETS.filter((facet) =>
+              Boolean(project[facet.key]),
+            );
 
-                  <GlassAccordionContent>
-                    <div className="work__card-head">
-                      <p className="work__card-title">
+            return (
+              <GlassAccordionItem key={project.index} value={project.index}>
+                <GlassAccordionTrigger className="work__trigger">
+                  <span className="work__index">{project.index}</span>
+                  <span>{project.name}</span>
+                  {project.badge && !isOpen && (
+                    <GlassBadge className="bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
+                      {project.badge}
+                    </GlassBadge>
+                  )}
+                </GlassAccordionTrigger>
+
+                <GlassAccordionContent className="work__card">
+                  <div className="work__card-head">
+                    <div className="work__card-main">
+                      <div className="work__card-title-row">
                         <span className="work__index">{project.index}</span>
-                        <span>{project.name}</span>
-                      </p>
-                      {project.status && (
-                        <p className="badge work__card-status">
-                          {project.status}
-                        </p>
-                      )}
+                        <p className="work__card-title">{project.name}</p>
+                        {project.badge && isOpen && (
+                          <GlassBadge className="bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
+                            {project.badge}
+                          </GlassBadge>
+                        )}
+                        {project.status && (
+                          <p className="badge work__card-status">
+                            {project.status}
+                          </p>
+                        )}
+                      </div>
+
                       <ul className="case__stack work__card-stack">
                         {stackItems.map((tech) => (
                           <li key={tech}>{tech}</li>
                         ))}
                       </ul>
-                      {project.link && (
-                        <a
-                          className="work__card-link"
-                          href={project.link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-print-bare=""
-                        >
-                          {project.link.label}
-                        </a>
-                      )}
                     </div>
 
-                    <dl className="work__rows">
-                      {FACETS.map((facet) => {
-                        const value = project[facet.key];
-                        if (!value) return null;
-                        return (
-                          <div key={facet.key}>
-                            <dt>{facet.label}</dt>
-                            <dd>
-                              {facet.key === "learned" && value === "TODO" ? (
-                                <span className="work__todo">{value}</span>
-                              ) : (
-                                value
-                              )}
-                            </dd>
-                          </div>
-                        );
-                      })}
-                    </dl>
-                  </GlassAccordionContent>
-                </GlassAccordionItem>
-              );
-            })}
-          </GlassAccordionList>
+                    {project.link && (
+                      <a
+                        className="work__card-link"
+                        href={project.link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-print-bare=""
+                      >
+                        <span>{project.link.label}</span>
+                        <HugeiconsIcon
+                          icon={ArrowUpRight01Icon}
+                          className="size-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
+                  </div>
 
-          <GlassAccordionClose
-            aria-label={actions.closeProject}
-            className="work__close"
-          />
-        </GlassAccordion>
-      </div>
+                  <dl
+                    className="work__rows"
+                    data-cols={visibleFacets.length}
+                  >
+                    {visibleFacets.map((facet) => {
+                      const value = project[facet.key];
+                      if (!value) return null;
+                      return (
+                        <div key={facet.key}>
+                          <dt>{facet.label}</dt>
+                          <dd>
+                            {facet.key === "learned" && value === "TODO" ? (
+                              <span className="work__todo">{value}</span>
+                            ) : (
+                              value
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                </GlassAccordionContent>
+              </GlassAccordionItem>
+            );
+          })}
+        </GlassAccordionList>
+      </GlassAccordion>
     </section>
   );
 }

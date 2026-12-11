@@ -1,7 +1,33 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Onest, Outfit } from "next/font/google";
+import {
+  Cal_Sans,
+  Geist,
+  Geist_Mono,
+  JetBrains_Mono,
+  Onest,
+  Outfit,
+} from "next/font/google";
 import { about, profile, socials } from "../content/site";
 import "./globals.css";
+
+const calSans = Cal_Sans({
+  weight: "400",
+  variable: "--font-cal-sans",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -91,7 +117,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${onest.variable} ${jetbrainsMono.variable}`}
+      className={`${calSans.variable} ${geist.variable} ${geistMono.variable} ${outfit.variable} ${onest.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -1,4 +1,5 @@
 import { About, Claim } from "./components/About";
+import { Backdrop } from "./components/Backdrop";
 import { CommandPalette } from "./components/CommandPalette";
 import { Contact } from "./components/Contact";
 import { maintenance } from "../content/site";
@@ -24,11 +25,12 @@ export default function Home() {
   return (
     <ModeGate printable={<PrintSheet />}>
       <div id="site-root">
+        <Backdrop />
         <a href="#work" className="skip-link">
           Skip to content
         </a>
         <Nav />
-        <main id="top">
+        <main id="top" className="site-layer">
           <PrintHeader />
           <Hero />
           <Claim />

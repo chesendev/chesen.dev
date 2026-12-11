@@ -1,9 +1,29 @@
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+"use client";
+
+import { ArrowUpRight01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { GlassActionButton, GlassButton } from "@/components/liquid-glass";
 import { actions, profile, socials } from "../../content/site";
-import { GithubIcon } from "./icons";
+import { toast } from "../lib/toast";
 import { Now } from "./Now";
 
 export function Hero() {
+  const copyEmail = () => {
+    if (!navigator.clipboard?.writeText) {
+      window.location.href = `mailto:${profile.email}`;
+      return Promise.reject(new Error("Clipboard unavailable"));
+    }
+    return navigator.clipboard
+      .writeText(profile.email)
+      .then(() => {
+        toast(actions.copied);
+      })
+      .catch((error) => {
+        window.location.href = `mailto:${profile.email}`;
+        throw error;
+      });
+  };
+
   return (
     <section className="hero site-container">
       <div className="hero__text">
@@ -11,24 +31,31 @@ export function Hero() {
         <p className="edu">{profile.education}</p>
         <p className="lead">{profile.subline}</p>
         <div className="actions">
-          <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-            <Mail className="btn__icon" aria-hidden="true" />
-            {actions.emailMe}
-            <ArrowRight className="btn__arrow" aria-hidden="true" />
-          </a>
-          <a
-            className="btn btn--secondary"
-            href={socials.github.url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <GlassActionButton
+            size="lg"
+            material="tinted"
+            className="hero-action bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
+            icon={<HugeiconsIcon icon={Mail01Icon} />}
+            pendingLabel={actions.copying}
+            successLabel={actions.copied}
+            onAction={copyEmail}
           >
-            <GithubIcon className="btn__icon" />
-            {actions.github}
-            <ArrowUpRight
-              className="btn__arrow btn__arrow--out"
-              aria-hidden="true"
-            />
-          </a>
+            {actions.emailMe}
+          </GlassActionButton>
+          <GlassButton
+            asChild
+            size="lg"
+            icon={<HugeiconsIcon icon={ArrowUpRight01Icon} />}
+            className="hero-action"
+          >
+            <a
+              href={socials.github.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {actions.github}
+            </a>
+          </GlassButton>
         </div>
       </div>
 

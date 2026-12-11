@@ -34,7 +34,7 @@ export function Hero() {
           <GlassActionButton
             size="lg"
             material="tinted"
-            className="hero-action bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
+            className="hero-action pl-4.5! bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
             icon={<HugeiconsIcon icon={Mail01Icon} />}
             pendingLabel={actions.copying}
             successLabel={actions.copied}

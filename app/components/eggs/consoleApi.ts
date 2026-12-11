@@ -1,5 +1,5 @@
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { about, eggs, now, profile, socials } from "../../../content/site";
-import { toast } from "../../lib/toast";
 
 type ChesenApi = Readonly<{
   help: () => void;
@@ -47,8 +47,8 @@ export function installConsoleApi() {
       console.log(`${profile.email}\n${socials.linkedin.url}`);
       navigator.clipboard
         .writeText(profile.email)
-        .then(() => toast("Email copied."))
-        .catch(() => toast("Clipboard blocked. Email is in contact."));
+        .then(() => toast.success("Email copied.", { description: profile.email }))
+        .catch(() => toast.error("Clipboard blocked. Email is in contact."));
     },
     discover() {
       console.log(interrailCaption());

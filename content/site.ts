@@ -54,6 +54,8 @@ export type Project = {
   stack: string;
   link?: { label: string; url: string };
   status?: string;
+  /** Single short word for GlassBadge (e.g. "New"). */
+  badge?: string;
   problem: string;
   approach: string;
   /** Optional: the row is left out until there is something to say. */
@@ -89,7 +91,7 @@ export const projects: Project[] = [
   {
     index: "03",
     name: "iMirror",
-    status: "just started",
+    badge: "New",
     stack: ".NET 10 · WPF · Direct3D 11",
     link: {
       label: "github.com/chesendev/iMirror",
@@ -151,6 +153,12 @@ export const actions = {
   toggleTheme: "Toggle theme",
   openPalette: "Open command palette",
   navLabel: "Primary",
+  workLabel: "Projects",
+  previousProject: "Previous project",
+  nextProject: "Next project",
+  closeProject: "Close project",
+  greetingLanguage: "Greeting language",
+  notificationsLabel: "Notifications",
 } as const;
 
 // Footer line, split around the heart.

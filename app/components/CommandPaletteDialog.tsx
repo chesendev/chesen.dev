@@ -323,7 +323,7 @@ export default function CommandPaletteDialog({
             layerRef.current = next;
           }}
           onAction={handleAction}
-          className="w-full"
+          className="w-full palette-search"
         />
       </div>
     </div>

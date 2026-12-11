@@ -94,7 +94,7 @@ Cam düğmeler arası en az 8 px (6 px altında birbirine erir).
 | No | Soru | Karar |
 |---|---|---|
 | G1 | Zemin | **ikisi de** (açık/koyu tema): `ember` = koyu, `daylight` = açık; ilk açılışta `prefers-color-scheme`, nav tema düğmesi ve ⌘K `Toggle theme` ile değiştirilir, `localStorage` (`chesen:theme`) ile saklanır (`?bg=` geçici ekran görüntüsü geçersiz kılma) |
-| G2 | Font | **kit** (Cal Sans, Geist, Geist Mono); Outfit, Onest, JetBrains Mono ve `?type` kaldırıldı |
+| G2 | Font | **Host Grotesk 700** (başlıklar, `--font-display`), **Schibsted Grotesk** (metin ve kontroller, `--font-body`/`--font-ui`), **Martian Mono** (kod, ⌘K komutları, tarihler, numaralar, stack notları, `--font-mono`), **Instrument Serif italik** (vurgu, `--font-accent`, yalnız bildiri cümlesi ve `say hello.` başlığı); Cal Sans, Geist, Geist Mono kaldırıldı |
 | G3 | İş bölümü | Antigravity yazar; Claude orkestra eder ve inceler |
 | G4 | Ekstralar | ⌘K → GlassSearch, bir `sweepPage` geçişi (yeri yalnız `.overlay/AGENTS.md`'de), GitHub README görsellerinin yenilenmesi: üçü de var |
 | G5 | Dil | İngilizce (değişmedi) |
@@ -166,5 +166,5 @@ açık sorular.
 | 2 | bitti: kabuk (GlassTabs + ⌘K + tema düğmesi, ember/daylight tema sistemi, yalnız kit fontları, `resetAfter={3000}`, düşük tint now kartı, sabit `@ui-sdk` sürümleri) `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #23 → `glass` |
 | 3 | bitti: bölümler (Work `GlassAccordion` + iMirror `GlassBadge`, Contact dil `GlassTabs`, kökte `GlassToaster` + `toast.success`, düz panellerle log/stack/languages, Hero `GlassActionButton` etiket hizalama) `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #24 → `glass` |
 | 4 | bitti: ⌘K → `GlassSearch` (sections/projects/commands/links katmanları, gizli egg komutları tam eşleşmeyle, Escape + odak geri dönüşü, kısayol uyumu) + overlay'deki bekleyen iş `glass`'a birleştirildi (Antigravity yazdı, Claude inceledi) | #25 → `glass` |
-| 5 | cila ve doğrulama: 404 (`Backdrop` + `GlassButton`), OG görseli (Cal Sans + Geist + ember), print-to-CV (tüm akordeon projeleri açık), egg'ler (`daylight` konami + `Discover` odak/buton), kullanılmayan `.case*` temizliği, ilk paket küçültme, Hallmark `--kept` + `compare.html`, WebGL kapalı / azaltılmış hareket / Lighthouse mobil doğrulaması hazır (Antigravity); inceleme bekleniyor | `glass-5-polish` |
+| 5 | cila ve doğrulama: yeni font seti (Host Grotesk 700 / Schibsted Grotesk / Martian Mono / Instrument Serif italik), 404 (`Backdrop` + `GlassButton`), OG görseli (Host Grotesk + Schibsted Grotesk + Martian Mono + ember), print-to-CV (tüm akordeon projeleri açık), egg'ler (`daylight` konami + `Discover` odak/buton), kullanılmayan `.case*` temizliği, ilk paket küçültme, Hallmark `--kept` + `compare.html`, WebGL kapalı / azaltılmış hareket / Lighthouse mobil doğrulaması hazır (Antigravity); inceleme bekleniyor | `glass-5-polish` |
 | 6–7 | bekliyor | — |

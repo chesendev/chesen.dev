@@ -8,7 +8,7 @@ export const alt = `${profile.name}, ${profile.title}`;
 
 async function loadGoogleFont(
   family: string,
-  weight: 400 | 500,
+  weight: 400 | 500 | 700,
 ): Promise<ArrayBuffer | null> {
   try {
     const query = `${family.replace(/ /g, "+")}:wght@${weight}`;
@@ -26,31 +26,44 @@ async function loadGoogleFont(
 }
 
 export default async function OpengraphImage() {
-  const [calSans, geistRegular, geistMedium] = await Promise.all([
-    loadGoogleFont("Cal Sans", 400),
-    loadGoogleFont("Geist", 400),
-    loadGoogleFont("Geist", 500),
-  ]);
+  const [hostBold, schibstedRegular, schibstedMedium, martianRegular] =
+    await Promise.all([
+      loadGoogleFont("Host Grotesk", 700),
+      loadGoogleFont("Schibsted Grotesk", 400),
+      loadGoogleFont("Schibsted Grotesk", 500),
+      loadGoogleFont("Martian Mono", 400),
+    ]);
 
   const fonts: {
     name: string;
     data: ArrayBuffer;
-    weight: 400 | 500;
+    weight: 400 | 500 | 700;
     style: "normal";
   }[] = [];
 
-  if (calSans) {
-    fonts.push({ name: "Cal Sans", data: calSans, weight: 400, style: "normal" });
+  if (hostBold) {
+    fonts.push({ name: "Host Grotesk", data: hostBold, weight: 700, style: "normal" });
   }
-  if (geistRegular) {
-    fonts.push({ name: "Geist", data: geistRegular, weight: 400, style: "normal" });
+  if (schibstedRegular) {
+    fonts.push({ name: "Schibsted Grotesk", data: schibstedRegular, weight: 400, style: "normal" });
   }
-  if (geistMedium) {
-    fonts.push({ name: "Geist", data: geistMedium, weight: 500, style: "normal" });
+  if (schibstedMedium) {
+    fonts.push({ name: "Schibsted Grotesk", data: schibstedMedium, weight: 500, style: "normal" });
+  }
+  if (martianRegular) {
+    fonts.push({ name: "Martian Mono", data: martianRegular, weight: 400, style: "normal" });
   }
 
-  const displayFont = calSans ? '"Cal Sans", "Geist", sans-serif' : '"Geist", system-ui, sans-serif';
-  const bodyFont = geistRegular || geistMedium ? '"Geist", system-ui, sans-serif' : "system-ui, sans-serif";
+  const displayFont = hostBold
+    ? '"Host Grotesk", "Schibsted Grotesk", sans-serif'
+    : '"Schibsted Grotesk", system-ui, sans-serif';
+  const bodyFont =
+    schibstedRegular || schibstedMedium
+      ? '"Schibsted Grotesk", system-ui, sans-serif'
+      : "system-ui, sans-serif";
+  const monoFont = martianRegular
+    ? '"Martian Mono", monospace'
+    : bodyFont;
 
   return new ImageResponse(
     (
@@ -79,7 +92,7 @@ export default async function OpengraphImage() {
             display: "flex",
             fontFamily: displayFont,
             fontSize: 210,
-            fontWeight: 400,
+            fontWeight: 700,
             letterSpacing: -8,
             color: "rgba(237, 231, 223, 0.045)",
             lineHeight: 0.9,
@@ -109,8 +122,9 @@ export default async function OpengraphImage() {
               justifyContent: "space-between",
               alignItems: "center",
               color: "#a69b8f",
-              fontSize: 22,
-              fontWeight: 500,
+              fontFamily: monoFont,
+              fontSize: 20,
+              fontWeight: 400,
             }}
           >
             <span>{profile.domain}</span>
@@ -142,12 +156,12 @@ export default async function OpengraphImage() {
               style={{
                 display: "flex",
                 fontFamily: displayFont,
-                fontSize: 82,
-                fontWeight: 400,
+                fontSize: 80,
+                fontWeight: 700,
                 lineHeight: 1.0,
                 letterSpacing: -2.5,
                 color: "#ede7df",
-                maxWidth: 920,
+                maxWidth: 940,
               }}
             >
               {profile.headline.toLowerCase()}

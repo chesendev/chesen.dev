@@ -4,7 +4,6 @@ import { FavouriteIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
-import { GlassTabs } from "@/components/liquid-glass";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   actions,
@@ -14,13 +13,6 @@ import {
   socials,
 } from "../../content/site";
 import { GithubIcon, LinkedinIcon } from "./icons";
-
-type GreetingLang = (typeof eggs.greetings)[number]["lang"];
-
-const greetingOptions = eggs.greetings.map((g) => ({
-  value: g.lang as GreetingLang,
-  label: g.lang,
-}));
 
 const links = [
   { ...socials.github, icon: GithubIcon },
@@ -82,19 +74,6 @@ export function Contact() {
                 <span className="sr-only">, {eggs.greetingButton}</span>
               </button>
             </p>
-
-            <GlassTabs
-              aria-label={actions.greetingLanguage}
-              size="md"
-              value={greeting.lang as GreetingLang}
-              onValueChange={(lang) => {
-                const i = eggs.greetings.findIndex((g) => g.lang === lang);
-                if (i >= 0) setGreet(i);
-              }}
-              options={greetingOptions}
-              highlightClassName="bg-[var(--color-paper)] dark:bg-[var(--color-paper-3)]"
-              className="nav-tabs foot__langs"
-            />
           </div>
 
           <div className="foot__mail">

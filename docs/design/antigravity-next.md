@@ -57,3 +57,21 @@ yok; `main`'e push yok; Claude incelemeden birleştirme yok.
 **Bitince:** planın § 10 devir notuna Faz 1 satırını yaz, bu dosyanın altına
 "Antigravity raporu" başlığıyla kısa bir rapor ekle ve kullanıcıya şunu söyle: "Claude'a Faz 1
 PR'ını incelemesini ve zemin/font seçimini sormasını söyle."
+
+---
+
+## Antigravity raporu (Faz 1, 11 Aralık 2026)
+
+- **Dal ve kurulum:** `origin/docs/glass-plan` üstünden `glass` dalı açılıp push'landı, ondan `glass-1-kit` açıldı. `components.json` eklendi; `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json` ile 37 dosya `components/liquid-glass/` altına dokunulmadan kuruldu; `@hugeicons/react` ve `@hugeicons/core-free-icons` eklendi; `app/globals.css`'e `@source "../components";` eklendi (`@source "../.overlay/app";` korundu).
+- **Yapılandırma notları:** Vendored `components/liquid-glass/dom-snapshot.ts` dosyası ES2018 `/s` regex bayrağı kullandığı için (kit düzenlenmedi) `tsconfig.json` `target` değeri `ES2022` yapıldı. Vendored `components/liquid-glass/**` dizini `eslint.config.mjs` `globalIgnores` listesine eklendi.
+- **Dört kombinasyon (`?bg=ember|daylight`, `?type=kit|current`):**
+  - `app/components/Backdrop.tsx`: `<html>` üstüne `data-backdrop` ve `data-type` (ve `color-scheme` senkronu) yazar; `data-mode`'a dokunmaz. Dört radial gradient lekesi + `profile.domain` iri zemin tipografisi; yalnız `transform` ile hareket eder, `prefers-reduced-motion`'da ve sekme gizliyken (`visibilitychange`) durur.
+  - `app/tokens.css`: `[data-backdrop="daylight"]` açık renk seti (`color-scheme: light`, WCAG 4.5:1 kontrastı için koyulaştırılmış turuncu vurgu) ve `[data-type="current"]` / varsayılan `kit` font eşlemesi (`--font-display` başlıklarda, `--font-ui` kontrol/etiketlerde).
+  - `app/layout.tsx`: yalnız font satırları (`Cal_Sans`, `Geist`, `Geist_Mono` eklendi; `Outfit`, `Onest`, `JetBrains_Mono` korundu; `<head>` betiği ve `#mode-veil` dokunulmadı).
+  - `app/components/Hero.tsx` ve `app/components/Now.tsx`: hero `email me` (`GlassActionButton`, `size="lg"`, `material="tinted"`, gerçek `navigator.clipboard.writeText` sözü + reddedilirse `mailto:`, `content/site.ts`'ten `copying`/`copied`), hero `github` (`GlassButton asChild`, `size="lg"`, Hugeicons `ArrowUpRight01Icon`) ve `now` kartı (`GlassCard live`).
+- **Doğrulamalar:**
+  - **Cal Sans Türkçe/Kürtçe glif kontrolü:** `latin` ve `latin-ext` alt kümeleri yüklendi; `ğ, ş, İ, ı, ê, î, û, ç, Ğ, Ş, Ê, Î, Û, Ç` karakterlerinin tamamı Cal Sans içinde mevcut (fallback gerekmedi).
+  - **Statik export (`out/`) + WebGL2:** `out/` yerel statik sunucudan headless Edge ile açıldı; 4 kombinasyonun tamamında WebGL2 etkin, 3 cam bileşenin tamamı `data-glass-ready` ve aktif canvas ile çizildi (`ember`: `tone="dark"`, `daylight`: `tone="light"`), 1280x800 ilk ekran ve 375 px taşma (0 taşma) geçti. Not: bu makinede `next build` (Turbopack) 6 Google fontunu eşzamanlı indirirken geçici `fonts.gstatic.com` soket düşüşünde tekrar denemiyor; `npx next build --webpack` (otomatik yeniden deneme ile) ve `npx tsc --noEmit` temiz geçti.
+  - **Lint & Hallmark:** `npm run lint` yeni hata eklemedi (düzenlenen dosyalarda 0 hata/uyarı). `sloplint --render` 4 kombinasyonda da **0 FAIL** (2 REFLEX: dokunulmayan `log` bölümü + bilinçli `.backdrop__blob` arka plan lekeleri; 2 WARN; 2 WAIVED; 1 DISMISSED).
+- **Ekran görüntüleri:** 12 PNG `.hallmark/glass-1/<bg>-<type>-{1440x900,1440-full,375-full}.png` altında kaydedildi.
+- **Açık sorular:** PR metninde listelendi (`copying`/`copied` etiketleri, `GlassActionButton` `resetAfter` davranışı, zemin ve font seçimi).

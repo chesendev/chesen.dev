@@ -143,6 +143,7 @@ export const actions = {
   emailMe: "email me",
   github: "github",
   copy: "copy",
+  copying: "copying",
   copied: "copied",
   copyLabel: "Copy email address",
 } as const;

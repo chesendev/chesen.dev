@@ -162,4 +162,5 @@ açık sorular.
 | Faz | Durum | PR |
 |---|---|---|
 | 0 | plan ve skill yazıldı (Claude) | `docs/glass-plan` |
-| 1–7 | bekliyor | — |
+| 1 | kit, iki zemin (ember/daylight), iki font (kit/current), hero + now cam önizleme ve 12 ekran görüntüsü hazır (Antigravity); inceleme ve kullanıcı seçimi bekleniyor | `glass-1-kit` |
+| 2–7 | bekliyor | — |

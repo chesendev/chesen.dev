@@ -159,6 +159,7 @@ export const actions = {
   closeProject: "Close project",
   greetingLanguage: "Greeting language",
   notificationsLabel: "Notifications",
+  close: "close",
 } as const;
 
 // Command palette / GlassSearch labels and layer names.
@@ -236,7 +237,9 @@ export const eggs = {
   greetingButton: "say hello in another language",
   notFound: {
     human: "this route doesn't exist.",
+    backHome: "back home",
   },
+  overdrive: "overdrive active for 8s.",
   print: {
     footer: "chesen.dev, printed from the site",
   },

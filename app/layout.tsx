@@ -1,23 +1,36 @@
 import type { Metadata } from "next";
-import { Cal_Sans, Geist, Geist_Mono } from "next/font/google";
+import {
+  Host_Grotesk,
+  Instrument_Serif,
+  Martian_Mono,
+  Schibsted_Grotesk,
+} from "next/font/google";
 import { about, profile, socials } from "../content/site";
 import "./globals.css";
 
-const calSans = Cal_Sans({
+const hostGrotesk = Host_Grotesk({
+  weight: "700",
+  variable: "--font-host-grotesk",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const schibstedGrotesk = Schibsted_Grotesk({
+  variable: "--font-schibsted-grotesk",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const martianMono = Martian_Mono({
+  variable: "--font-martian-mono",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
   weight: "400",
-  variable: "--font-cal-sans",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  style: "italic",
+  variable: "--font-instrument-serif",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -92,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${calSans.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${hostGrotesk.variable} ${schibstedGrotesk.variable} ${martianMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <head>

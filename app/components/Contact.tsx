@@ -2,7 +2,6 @@
 
 import { FavouriteIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GlassTabs } from "@/components/liquid-glass";
@@ -34,7 +33,6 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [greet, setGreet] = useState(0);
-  const reduced = useReducedMotion();
   const greeting = eggs.greetings[greet];
 
   // hidden palette commands pick a language directly
@@ -74,18 +72,13 @@ export function Contact() {
                   setGreet((g) => (g + 1) % eggs.greetings.length)
                 }
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={greeting.lang}
-                    lang={greeting.lang}
-                    initial={reduced ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={reduced ? { opacity: 1 } : { opacity: 0 }}
-                    transition={{ duration: reduced ? 0 : 0.16 }}
-                  >
-                    {greeting.text}
-                  </motion.span>
-                </AnimatePresence>
+                <span
+                  key={greeting.lang}
+                  lang={greeting.lang}
+                  className="foot__greet-text"
+                >
+                  {greeting.text}
+                </span>
                 <span className="sr-only">, {eggs.greetingButton}</span>
               </button>
             </p>

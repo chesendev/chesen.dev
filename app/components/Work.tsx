@@ -2,7 +2,7 @@
 
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GlassBadge } from "@/components/liquid-glass";
 import {
   GlassAccordion,
@@ -32,6 +32,20 @@ const splitStack = (stack: string) =>
 
 export function Work() {
   const [open, setOpen] = useState<string[]>([projects[0].index]);
+
+  useEffect(() => {
+    const onOpenProject = (event: Event) => {
+      const index = (event as CustomEvent<string>).detail;
+      if (
+        typeof index === "string" &&
+        projects.some((project) => project.index === index)
+      ) {
+        setOpen([index]);
+      }
+    };
+    window.addEventListener("chesen:work", onOpenProject);
+    return () => window.removeEventListener("chesen:work", onOpenProject);
+  }, []);
 
   return (
     <section

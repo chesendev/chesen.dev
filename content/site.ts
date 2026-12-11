@@ -161,6 +161,26 @@ export const actions = {
   notificationsLabel: "Notifications",
 } as const;
 
+// Command palette / GlassSearch labels and layer names.
+export const palette = {
+  label: "Command palette",
+  placeholder: "Search sections, projects, commands…",
+  empty: "No matching results.",
+  layers: {
+    sections: "Sections",
+    projects: "Projects",
+    commands: "Commands",
+    links: "Links",
+  },
+  items: {
+    top: "Top",
+    copyEmail: "Copy email",
+    copyEmailOk: "Email copied.",
+    copyEmailBlocked: "Clipboard blocked. Email is in contact.",
+    barrelRoll: "Do a barrel roll",
+  },
+} as const;
+
 // Footer line, split around the heart.
 export const colophon = {
   before: "Designed and built with",

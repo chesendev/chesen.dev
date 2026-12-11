@@ -119,7 +119,7 @@ Cam düğmeler arası en az 8 px (6 px altında birbirine erir).
 
 ## 7. Fazlar
 
-Toplama dalı: `glass` (`main`'den). Faz dalları `glass-<no>-<ad>`, PR'lar `glass`'a, sıralı.
+Toplama dalı: `glass` (`docs/glass-plan`'dan; o da `main`'in üstünde). Faz dalları `glass-<no>-<ad>`, PR'lar `glass`'a, sıralı.
 `glass` → `main` PR'ı son fazdır; o ana kadar canlı site değişmez.
 
 | Faz | İş | Dosyalar (başlıca) |

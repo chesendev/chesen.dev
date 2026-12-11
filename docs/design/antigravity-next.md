@@ -19,7 +19,8 @@ inceleyecek ve kullanıcının kararlarını getirecek.
 
 **Görev: yalnız Faz 1.** Faz 1 bitince **dur**: kullanıcı zemin ve font seçecek.
 
-1. `git pull`, sonra `main`'den `glass` toplama dalını aç ve push'la (bir kez).
+1. `git fetch origin`, sonra `origin/docs/glass-plan`'dan (bu plan ve skill orada; PR #21 henüz
+   birleşmemiş olabilir) `glass` toplama dalını aç ve push'la (bir kez). PR #21'e dokunma.
 2. `glass`'dan `glass-1-kit` dalı aç.
 3. Kiti kur: `components.json` (kit `components/liquid-glass/` altına, `@/` takma adı mevcut
    `tsconfig`'e uygun), sonra

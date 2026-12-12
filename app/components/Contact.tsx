@@ -131,6 +131,7 @@ export function Contact() {
             </span>{" "}
             {colophon.after}
           </p>
+          <p className="foot__small foot__orange">{eggs.orange.footer}</p>
         </div>
       </div>
     </footer>

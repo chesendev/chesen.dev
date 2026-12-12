@@ -247,6 +247,8 @@ export const eggs = {
       "I never grew out of it.",
       "even claude is orange. I rest my case.",
     ],
+    /** Toast for the hidden ⌘K command `orange` / `why orange`. */
+    palette: "orange since 2006. claude's orange too. great minds.",
   },
   overdrive: "overdrive active for 8s.",
   print: {

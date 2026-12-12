@@ -7,6 +7,7 @@ type ChesenApi = Readonly<{
   now: () => void;
   hire: () => void;
   discover: () => void;
+  story: () => void;
 }>;
 
 declare global {
@@ -53,6 +54,18 @@ export function installConsoleApi() {
     discover() {
       console.log(interrailCaption());
       console.table(eggs.interrail.stops.map((s) => ({ ...s })));
+    },
+    story() {
+      // read at call time so the square follows the theme (and overdrive)
+      const accent = getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-accent")
+        .trim();
+      const square = `color:${accent}`;
+      const lines = eggs.orange.story;
+      console.log(
+        lines.map(() => "%c■%c %s").join("\n"),
+        ...lines.flatMap((line) => [square, "", line]),
+      );
     },
   });
   Object.defineProperty(window, "chesen", {

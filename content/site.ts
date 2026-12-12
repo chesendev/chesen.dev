@@ -212,6 +212,7 @@ export const eggs = {
       "chesen.now()       what I'm doing now",
       "chesen.hire()      email + linkedin, email copied",
       "chesen.discover()  a summer route",
+      "chesen.story()     why everything's orange",
       "",
       "some commands don't show up until you type them exactly.",
       "try: git blame",
@@ -237,6 +238,15 @@ export const eggs = {
   notFound: {
     human: "this route doesn't exist.",
     backHome: "back home",
+  },
+  /** Why the accent is orange: one fixed piece per place. */
+  orange: {
+    /** `chesen.story()`, one console line each. */
+    story: [
+      "as a baby, my clothes and toys were all orange.",
+      "I never grew out of it.",
+      "even claude is orange. I rest my case.",
+    ],
   },
   overdrive: "overdrive active for 8s.",
   print: {

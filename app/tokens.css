@@ -58,6 +58,8 @@
   --color-muted: oklch(68% 0.02 65);
   --color-rule: oklch(29% 0.012 55);
   --color-rule-2: oklch(44% 0.03 55);
+  /*! orange since 2006. claude's orange too. clearly we both have taste. */
+  --why-orange: "orange since 2006. claude's orange too. clearly we both have taste.";
   --color-accent: oklch(72% 0.17 52);
   --color-accent-deep: oklch(66% 0.17 48);
   --color-accent-soft: oklch(38% 0.08 52);

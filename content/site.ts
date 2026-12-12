@@ -249,6 +249,8 @@ export const eggs = {
     ],
     /** Toast for the hidden ⌘K command `orange` / `why orange`. */
     palette: "orange since 2006. claude's orange too. great minds.",
+    /** Quiet line under the footer colophon; screen only. */
+    footer: "orange since 2006.",
   },
   overdrive: "overdrive for 8s. the orange will be back.",
   print: {

@@ -27,7 +27,7 @@ export default function Birthday() {
     ctx.scale(dpr, dpr);
 
     const css = getComputedStyle(document.documentElement);
-    const palette = COLORS.map((v) => css.getPropertyValue(v).trim() || "#f58028");
+    const palette = COLORS.map((v) => css.getPropertyValue(v).trim()).filter(Boolean);
     const bits = Array.from({ length: 120 }, (_, i) => ({
       x: w / 2,
       y: h * 0.35,

@@ -94,7 +94,7 @@ Cam düğmeler arası en az 8 px (6 px altında birbirine erir).
 | No | Soru | Karar |
 |---|---|---|
 | G1 | Zemin | **ikisi de** (açık/koyu tema): `ember` = koyu, `daylight` = açık; ilk açılışta `prefers-color-scheme`, nav tema düğmesi ve ⌘K `Toggle theme` ile değiştirilir, `localStorage` (`chesen:theme`) ile saklanır (`?bg=` geçici ekran görüntüsü geçersiz kılma) |
-| G2 | Font | **Host Grotesk 700** (başlıklar, `--font-display`), **Schibsted Grotesk** (metin ve kontroller, `--font-body`/`--font-ui`), **Martian Mono** (kod, ⌘K komutları, tarihler, numaralar, stack notları, `--font-mono`), **Instrument Serif italik** (vurgu, `--font-accent`, yalnız bildiri cümlesi ve `say hello.` başlığı); Cal Sans, Geist, Geist Mono kaldırıldı |
+| G2 | Font | **Host Grotesk 700** (başlıklar, `--font-display`), **Schibsted Grotesk** (metin ve kontroller, `--font-body`/`--font-ui`), **Martian Mono** (kod, ⌘K komutları, tarihler, numaralar, stack notları, `--font-mono`), **Instrument Serif italik** (vurgu, `--font-accent`, yalnız bildiri cümlesi ve `say hello.` başlığı); Cal Sans, Geist, Geist Mono kaldırıldı. **17 Aralık 2026:** vurgu fontu Switzer Italic oldu (marka rehberi v1.0.2, `docs/brand/`) |
 | G3 | İş bölümü | Antigravity yazar; Claude orkestra eder ve inceler |
 | G4 | Ekstralar | ⌘K → GlassSearch, bir `sweepPage` geçişi (yeri yalnız `.overlay/AGENTS.md`'de), GitHub README görsellerinin yenilenmesi: üçü de var |
 | G5 | Dil | İngilizce (değişmedi) |

@@ -1,5 +1,11 @@
 export type Theme = "ember" | "daylight";
 
+/** Browser bar colours: --charcoal and --cream from tokens.css (a meta tag cannot read var()). */
+export const THEME_COLOR: Record<Theme, string> = {
+  ember: "#191919",
+  daylight: "#fff3e8",
+};
+
 const STORAGE_KEY = "chesen:theme";
 const THEME_EVENT = "chesen:theme";
 
@@ -42,6 +48,9 @@ export function applyTheme(theme: Theme, persist = false) {
   root.dataset.backdrop = theme;
   // Syncs document color-scheme and triggers Liquid Glass MutationObserver (`style`).
   root.style.colorScheme = theme === "daylight" ? "light" : "dark";
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((meta) => meta.setAttribute("content", THEME_COLOR[theme]));
   if (persist) {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);

@@ -31,8 +31,8 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  --color-error: oklch(52% 0.19 27);
-  --color-success: oklch(50% 0.12 150);
+  --color-error: oklch(72% 0.19 27);
+  --color-success: oklch(70% 0.12 150);
 
   --container: 1440px;
   --gutter: 64px;
@@ -50,29 +50,35 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  --color-paper: oklch(15% 0.008 55);
-  --color-paper-2: oklch(19% 0.01 55);
-  --color-paper-3: oklch(23% 0.012 55);
-  --color-ink: oklch(94% 0.012 70);
-  --color-ink-2: oklch(82% 0.015 70);
-  --color-muted: oklch(68% 0.02 65);
-  --color-rule: oklch(29% 0.012 55);
-  --color-rule-2: oklch(44% 0.03 55);
+  /* Brand palette (docs/brand). Every neutral below is mixed from these four. */
+  --terracotta: #78260c;
+  --peach: #ffe0c9;
+  --cream: #fff3e8;
+  --charcoal: #191919;
+
+  --color-paper: var(--charcoal);
+  --color-paper-2: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+  --color-paper-3: color-mix(in srgb, var(--color-ink) 12%, var(--color-paper));
+  --color-ink: var(--cream);
+  --color-ink-2: color-mix(in srgb, var(--color-ink) 85%, var(--color-paper));
+  --color-muted: color-mix(in srgb, var(--color-ink) 70%, var(--color-paper));
+  --color-rule: color-mix(in srgb, var(--color-ink) 15%, var(--color-paper));
+  --color-rule-2: color-mix(in srgb, var(--color-ink) 50%, var(--color-paper));
   /*! orange since 2006. claude's orange too. clearly we both have taste. */
   --why-orange: "orange since 2006. claude's orange too. clearly we both have taste.";
-  --color-accent: oklch(72% 0.17 52);
-  --color-accent-deep: oklch(66% 0.17 48);
-  --color-accent-soft: oklch(38% 0.08 52);
-  --color-accent-ink: oklch(17% 0.02 50);
-  --color-focus: oklch(78% 0.15 58);
+  --color-accent: var(--peach);
+  --color-accent-deep: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink));
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 18%, var(--color-paper));
+  --color-accent-ink: var(--charcoal);
+  --color-focus: var(--peach);
 
   --font-display: var(--font-host-grotesk), var(--font-schibsted-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-schibsted-grotesk), ui-sans-serif, sans-serif;
   --font-ui: var(--font-schibsted-grotesk), ui-sans-serif, sans-serif;
   --font-mono: var(--font-martian-mono), ui-monospace, monospace;
-  --font-accent: var(--font-instrument-serif), Georgia, serif;
+  --font-accent: "Switzer", var(--font-host-grotesk), sans-serif;
 
-  --radius-card: 16px;
+  --radius-card: 8px;
   --radius-pill: 999px;
   --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(18% 0.02 300 / 0.06);
@@ -80,11 +86,11 @@
   --display-weight: 700;
 
   /* Ember backdrop radial gradient blobs and low-contrast background type */
-  --backdrop-blob-1: oklch(72% 0.17 52 / 0.44);
-  --backdrop-blob-2: oklch(48% 0.13 44 / 0.36);
-  --backdrop-blob-3: oklch(42% 0.17 28 / 0.32);
-  --backdrop-blob-4: oklch(60% 0.14 55 / 0.26);
-  --backdrop-type: oklch(94% 0.012 70 / 0.06);
+  --backdrop-blob-1: color-mix(in srgb, var(--terracotta) 42%, transparent);
+  --backdrop-blob-2: color-mix(in srgb, var(--terracotta) 34%, transparent);
+  --backdrop-blob-3: color-mix(in srgb, var(--terracotta) 30%, transparent);
+  --backdrop-blob-4: color-mix(in srgb, var(--terracotta) 24%, transparent);
+  --backdrop-type: color-mix(in srgb, var(--color-ink) 5%, transparent);
 
   /* Konami overdrive single-hue green accent tokens (K7) */
   --color-overdrive: oklch(70% 0.16 160);
@@ -92,7 +98,7 @@
   --color-overdrive-soft: oklch(36% 0.08 160);
   --color-overdrive-focus: oklch(76% 0.14 162);
 
-  /* Ring mark colors bound to the Ultraviolet orange night palette */
+  /* Ring mark colors bound to the active palette */
   --mark-tile: var(--color-paper-3);
   --mark-dot: var(--color-muted);
   --mark-core: var(--color-accent);
@@ -101,33 +107,54 @@
 
 :root[data-backdrop="daylight"] {
   color-scheme: light;
-  --color-paper: oklch(97.5% 0.006 75);
-  --color-paper-2: oklch(94.2% 0.009 70);
-  --color-paper-3: oklch(90% 0.012 68);
-  --color-ink: oklch(18% 0.012 55);
-  --color-ink-2: oklch(28% 0.014 55);
-  --color-muted: oklch(45% 0.018 55);
-  --color-rule: oklch(85% 0.012 60);
-  --color-rule-2: oklch(70% 0.018 58);
-  --color-accent: oklch(49% 0.16 50);
-  --color-accent-deep: oklch(43% 0.15 48);
-  --color-accent-soft: oklch(90% 0.055 58);
-  --color-accent-ink: oklch(98% 0.004 75);
-  --color-focus: oklch(49% 0.16 50);
+  --color-paper: var(--cream);
+  --color-paper-2: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+  --color-paper-3: color-mix(in srgb, var(--color-ink) 12%, var(--color-paper));
+  --color-ink: var(--charcoal);
+  --color-ink-2: color-mix(in srgb, var(--color-ink) 85%, var(--color-paper));
+  --color-muted: color-mix(in srgb, var(--color-ink) 70%, var(--color-paper));
+  --color-rule: color-mix(in srgb, var(--color-ink) 15%, var(--color-paper));
+  /* 55%, not the 50% of ember: keeps 3:1 on the paper-2 panels too */
+  --color-rule-2: color-mix(in srgb, var(--color-ink) 55%, var(--color-paper));
+  --color-accent: var(--terracotta);
+  --color-accent-deep: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink));
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 18%, var(--color-paper));
+  --color-accent-ink: var(--cream);
+  --color-focus: var(--terracotta);
+  --color-error: oklch(50% 0.19 27);
+  --color-success: oklch(47% 0.12 150);
   --shadow-card: 0 1px 2px oklch(20% 0.02 55 / 0.08);
 
   /* Daylight backdrop radial gradient blobs and low-contrast background type */
-  --backdrop-blob-1: oklch(82% 0.14 55 / 0.58);
-  --backdrop-blob-2: oklch(87% 0.11 42 / 0.54);
-  --backdrop-blob-3: oklch(85% 0.1 68 / 0.48);
-  --backdrop-blob-4: oklch(80% 0.12 32 / 0.4);
-  --backdrop-type: oklch(18% 0.012 55 / 0.06);
+  --backdrop-blob-1: color-mix(in srgb, var(--peach) 56%, transparent);
+  --backdrop-blob-2: color-mix(in srgb, var(--terracotta) 13%, transparent);
+  --backdrop-blob-3: color-mix(in srgb, var(--peach) 46%, transparent);
+  --backdrop-blob-4: color-mix(in srgb, var(--terracotta) 11%, transparent);
+  --backdrop-type: color-mix(in srgb, var(--color-ink) 5%, transparent);
 
   /* Konami overdrive green tuned for >= 4.5:1 contrast on light paper */
   --color-overdrive: oklch(45% 0.14 155);
   --color-overdrive-deep: oklch(39% 0.14 155);
   --color-overdrive-soft: oklch(89% 0.05 155);
   --color-overdrive-focus: oklch(45% 0.14 155);
+}
+
+/* The page's one terracotta band (contact). Same in both themes, so every derived
+   tone is mixed again here: inherited values are already resolved on :root. */
+.foot__band {
+  --color-paper: var(--terracotta);
+  --color-ink: var(--cream);
+  --color-paper-2: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+  --color-paper-3: color-mix(in srgb, var(--color-ink) 12%, var(--color-paper));
+  --color-ink-2: color-mix(in srgb, var(--color-ink) 85%, var(--color-paper));
+  --color-muted: color-mix(in srgb, var(--color-ink) 70%, var(--color-paper));
+  --color-rule: color-mix(in srgb, var(--color-ink) 15%, var(--color-paper));
+  --color-rule-2: color-mix(in srgb, var(--color-ink) 50%, var(--color-paper));
+  --color-accent: var(--cream);
+  --color-accent-deep: var(--cream);
+  --color-accent-soft: color-mix(in srgb, var(--color-ink) 50%, var(--color-paper));
+  --color-accent-ink: var(--terracotta);
+  --color-focus: var(--cream);
 }
 
 @media (max-width: 60rem) {
@@ -151,7 +178,8 @@
 
 /* Paper: black on white, serif, no accent fills. */
 @media print {
-  :root {
+  :root,
+  :root[data-backdrop="daylight"] {
     --color-paper: #ffffff;
     --color-paper-2: #ffffff;
     --color-paper-3: #ffffff;

@@ -76,7 +76,7 @@
   --font-body: var(--font-schibsted-grotesk), ui-sans-serif, sans-serif;
   --font-ui: var(--font-schibsted-grotesk), ui-sans-serif, sans-serif;
   --font-mono: var(--font-martian-mono), ui-monospace, monospace;
-  --font-accent: var(--font-instrument-serif), Georgia, serif;
+  --font-accent: "Switzer", var(--font-host-grotesk), sans-serif;
 
   --radius-card: 8px;
   --radius-pill: 999px;

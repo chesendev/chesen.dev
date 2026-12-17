@@ -1,6 +1,6 @@
 /* Hallmark · shape: Manifesto (draw 3d2214) · genre: modern-minimal · theme: Ultraviolet (by request) · redesign: full
  * hero: Stage · nav: floating pill · footer: statement · imagery: none · signature: the now card beside the hero, numbered in the accent · palette: brand v1.0.2 (docs/brand), peach accent on charcoal, terracotta accent on cream
- * axes: dark/grotesk/warm · fonts: Host Grotesk 700 (display), Schibsted Grotesk (body/ui), Martian Mono (mono/labels), Instrument Serif italic (accent: claim + contact heading only) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+ * axes: dark/grotesk/warm · fonts: Host Grotesk 700 (display), Schibsted Grotesk (body/ui), Martian Mono (mono/labels), Switzer Light Italic via Fontshare (accent: claim + contact heading only) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, text-led personal site without photos; anchored by the live now card beside the hero */
 /* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched transition veil of this personal site */
 /* Hallmark · dismissed 25 · single-sentence display statement set at 28ch inside the claim panel on chesen.dev */
@@ -609,9 +609,9 @@
 .claim__text {
   font-family: var(--font-accent);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(2.5rem, 4.5vw + 0.75rem, 4.5rem);
-  line-height: 1.06;
+  line-height: 1.12;
   letter-spacing: -0.015em;
   text-transform: lowercase;
   color: var(--color-ink);
@@ -1027,9 +1027,9 @@
 .foot__statement {
   font-family: var(--font-accent);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(3.25rem, 6vw + 1rem, 6rem);
-  line-height: 0.98;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   text-transform: lowercase;
   color: var(--color-ink);

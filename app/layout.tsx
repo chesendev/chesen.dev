@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
   Host_Grotesk,
-  Instrument_Serif,
   Martian_Mono,
   Schibsted_Grotesk,
 } from "next/font/google";
@@ -28,13 +27,10 @@ const martianMono = Martian_Mono({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: "italic",
-  variable: "--font-instrument-serif",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
+// Switzer Light Italic. Its licence keeps the files out of a public repository,
+// so it comes from Fontshare's own embed and never from next/font/local.
+const SWITZER_CSS =
+  "https://api.fontshare.com/v2/css?f[]=switzer@301&display=swap";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -114,7 +110,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${hostGrotesk.variable} ${schibstedGrotesk.variable} ${martianMono.variable} ${instrumentSerif.variable}`}
+      className={`${hostGrotesk.variable} ${schibstedGrotesk.variable} ${martianMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -141,6 +137,8 @@ export default function RootLayout({
         />
         <div id="mode-veil" aria-hidden="true" />
         {children}
+        {/* last in the body: a slow font host never holds back the page */}
+        <link rel="stylesheet" href={SWITZER_CSS} />
       </body>
     </html>
   );

@@ -14,7 +14,9 @@ Bu dosya repoda çalışan her ajan içindir (Antigravity, Claude Code ve diğer
 3. `docs/design/redesign-plan.md`: yayındaki tasarımın kaydı ve kuralları (§ 4, § 5 hâlâ geçerli).
 4. `docs/design/mockup/`: yayındaki tasarımın statik hâli.
 5. `.claude/skills/liquid-glass/SKILL.md`: Liquid Glass UI kitinin skill'i (cam bileşen yazmadan önce).
-6. `.overlay/AGENTS.md` (varsa; git dışı, private): overlay'in notları ve bekleyen işler.
+6. `docs/brand/chesen-design-system.md`: marka rehberi (renk, tipografi, motif, sınırlar).
+7. `docs/brand/chesen-dev-uygulama-plani.md`: rehberin bu depodaki uygulama planı.
+8. `.overlay/AGENTS.md` (varsa; git dışı, private): overlay'in notları ve bekleyen işler.
 
 ## Proje tek cümlede
 

@@ -28,8 +28,8 @@ export function Fx() {
     window.__chesenHello = true;
     console.log(
       `%c ${profile.domain} %c ${eggs.console.tagline} %c`,
-      "background:#eb8937;color:#17120e;font-weight:bold;padding:2px 8px;border-radius:999px 0 0 999px;",
-      "background:#1c1815;color:#f2ede6;padding:2px 8px;border-radius:0 999px 999px 0;",
+      "background:#78260c;color:#fff3e8;font-weight:bold;padding:2px 8px;border-radius:999px 0 0 999px;",
+      "background:#191919;color:#fff3e8;padding:2px 8px;border-radius:0 999px 999px 0;",
       "",
     );
     console.log(

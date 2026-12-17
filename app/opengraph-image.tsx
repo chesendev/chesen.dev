@@ -75,9 +75,9 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#110e0c",
+          background: "#191919",
           backgroundImage:
-            "radial-gradient(circle at 84% 18%, rgba(245, 128, 40, 0.34), transparent 46%), radial-gradient(circle at 14% 88%, rgba(164, 72, 24, 0.28), transparent 48%), radial-gradient(circle at 52% 62%, rgba(128, 44, 18, 0.2), transparent 52%)",
+            "radial-gradient(circle at 84% 18%, rgba(120, 38, 12, 0.62), transparent 46%), radial-gradient(circle at 14% 88%, rgba(120, 38, 12, 0.5), transparent 48%), radial-gradient(circle at 52% 62%, rgba(120, 38, 12, 0.3), transparent 52%)",
           padding: 44,
           fontFamily: bodyFont,
           overflow: "hidden",
@@ -94,7 +94,7 @@ export default async function OpengraphImage() {
             fontSize: 210,
             fontWeight: 700,
             letterSpacing: -8,
-            color: "rgba(237, 231, 223, 0.045)",
+            color: "rgba(255, 243, 232, 0.045)",
             lineHeight: 0.9,
           }}
         >
@@ -112,8 +112,8 @@ export default async function OpengraphImage() {
             justifyContent: "space-between",
             padding: 48,
             borderRadius: 28,
-            background: "rgba(24, 19, 16, 0.62)",
-            border: "1px solid rgba(245, 128, 40, 0.24)",
+            background: "rgba(25, 25, 25, 0.62)",
+            border: "1px solid rgba(255, 224, 201, 0.24)",
           }}
         >
           <div
@@ -121,7 +121,7 @@ export default async function OpengraphImage() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              color: "#a69b8f",
+              color: "#bab2aa",
               fontFamily: monoFont,
               fontSize: 20,
               fontWeight: 400,
@@ -136,8 +136,8 @@ export default async function OpengraphImage() {
                 width: 34,
                 height: 34,
                 borderRadius: 999,
-                border: "1px solid rgba(237, 231, 223, 0.16)",
-                background: "rgba(237, 231, 223, 0.05)",
+                border: "1px solid rgba(255, 243, 232, 0.16)",
+                background: "rgba(255, 243, 232, 0.05)",
               }}
             >
               <span
@@ -145,7 +145,7 @@ export default async function OpengraphImage() {
                   width: 14,
                   height: 14,
                   borderRadius: 999,
-                  background: "#f58028",
+                  background: "#ffe0c9",
                 }}
               />
             </div>
@@ -160,7 +160,7 @@ export default async function OpengraphImage() {
                 fontWeight: 700,
                 lineHeight: 1.0,
                 letterSpacing: -2.5,
-                color: "#ede7df",
+                color: "#fff3e8",
                 maxWidth: 940,
               }}
             >
@@ -171,7 +171,7 @@ export default async function OpengraphImage() {
                 display: "flex",
                 fontSize: 26,
                 fontWeight: 400,
-                color: "#a69b8f",
+                color: "#bab2aa",
               }}
             >
               {profile.education}
@@ -183,13 +183,13 @@ export default async function OpengraphImage() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "flex-end",
-              borderTop: "1px solid rgba(237, 231, 223, 0.14)",
+              borderTop: "1px solid rgba(255, 243, 232, 0.14)",
               paddingTop: 24,
             }}
           >
             <span
               style={{
-                color: "#d4cbc0",
+                color: "#dcd2c9",
                 fontSize: 24,
                 fontWeight: 400,
                 maxWidth: 740,
@@ -199,7 +199,7 @@ export default async function OpengraphImage() {
             </span>
             <span
               style={{
-                color: "#f58028",
+                color: "#ffe0c9",
                 fontSize: 24,
                 fontWeight: 500,
               }}

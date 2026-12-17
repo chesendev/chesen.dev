@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Host_Grotesk,
   Instrument_Serif,
@@ -6,6 +6,7 @@ import {
   Schibsted_Grotesk,
 } from "next/font/google";
 import { about, profile, socials } from "../content/site";
+import { THEME_COLOR } from "./lib/theme";
 import "./globals.css";
 
 const hostGrotesk = Host_Grotesk({
@@ -71,6 +72,14 @@ export const metadata: Metadata = {
     description: profile.positioning,
   },
   robots: { index: true, follow: true },
+};
+
+// Follows the system theme until applyTheme() takes over.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.daylight },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.ember },
+  ],
 };
 
 const personJsonLd = {

@@ -86,11 +86,11 @@
   --display-weight: 700;
 
   /* Ember backdrop radial gradient blobs and low-contrast background type */
-  --backdrop-blob-1: oklch(72% 0.17 52 / 0.44);
-  --backdrop-blob-2: oklch(48% 0.13 44 / 0.36);
-  --backdrop-blob-3: oklch(42% 0.17 28 / 0.32);
-  --backdrop-blob-4: oklch(60% 0.14 55 / 0.26);
-  --backdrop-type: oklch(94% 0.012 70 / 0.06);
+  --backdrop-blob-1: color-mix(in srgb, var(--terracotta) 42%, transparent);
+  --backdrop-blob-2: color-mix(in srgb, var(--terracotta) 34%, transparent);
+  --backdrop-blob-3: color-mix(in srgb, var(--terracotta) 30%, transparent);
+  --backdrop-blob-4: color-mix(in srgb, var(--terracotta) 24%, transparent);
+  --backdrop-type: color-mix(in srgb, var(--color-ink) 5%, transparent);
 
   /* Konami overdrive single-hue green accent tokens (K7) */
   --color-overdrive: oklch(70% 0.16 160);
@@ -126,11 +126,11 @@
   --shadow-card: 0 1px 2px oklch(20% 0.02 55 / 0.08);
 
   /* Daylight backdrop radial gradient blobs and low-contrast background type */
-  --backdrop-blob-1: oklch(82% 0.14 55 / 0.58);
-  --backdrop-blob-2: oklch(87% 0.11 42 / 0.54);
-  --backdrop-blob-3: oklch(85% 0.1 68 / 0.48);
-  --backdrop-blob-4: oklch(80% 0.12 32 / 0.4);
-  --backdrop-type: oklch(18% 0.012 55 / 0.06);
+  --backdrop-blob-1: color-mix(in srgb, var(--peach) 56%, transparent);
+  --backdrop-blob-2: color-mix(in srgb, var(--terracotta) 13%, transparent);
+  --backdrop-blob-3: color-mix(in srgb, var(--peach) 46%, transparent);
+  --backdrop-blob-4: color-mix(in srgb, var(--terracotta) 11%, transparent);
+  --backdrop-type: color-mix(in srgb, var(--color-ink) 5%, transparent);
 
   /* Konami overdrive green tuned for >= 4.5:1 contrast on light paper */
   --color-overdrive: oklch(45% 0.14 155);

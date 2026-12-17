@@ -139,6 +139,24 @@
   --color-overdrive-focus: oklch(45% 0.14 155);
 }
 
+/* The page's one terracotta band (contact). Same in both themes, so every derived
+   tone is mixed again here: inherited values are already resolved on :root. */
+.foot__band {
+  --color-paper: var(--terracotta);
+  --color-ink: var(--cream);
+  --color-paper-2: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+  --color-paper-3: color-mix(in srgb, var(--color-ink) 12%, var(--color-paper));
+  --color-ink-2: color-mix(in srgb, var(--color-ink) 85%, var(--color-paper));
+  --color-muted: color-mix(in srgb, var(--color-ink) 70%, var(--color-paper));
+  --color-rule: color-mix(in srgb, var(--color-ink) 15%, var(--color-paper));
+  --color-rule-2: color-mix(in srgb, var(--color-ink) 50%, var(--color-paper));
+  --color-accent: var(--cream);
+  --color-accent-deep: var(--cream);
+  --color-accent-soft: color-mix(in srgb, var(--color-ink) 50%, var(--color-paper));
+  --color-accent-ink: var(--terracotta);
+  --color-focus: var(--cream);
+}
+
 @media (max-width: 60rem) {
   :root {
     --gutter: 24px;

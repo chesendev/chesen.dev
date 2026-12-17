@@ -1008,7 +1008,27 @@
 .foot {
   position: relative;
   z-index: var(--z-base);
-  padding-block: var(--section-gap-s) var(--space-xl);
+  padding-block: var(--section-gap-s) 0;
+}
+
+/* Colours come from the .foot__band block in tokens.css. */
+.foot__band {
+  margin-top: var(--section-gap-s);
+  padding-top: var(--space-2xl);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+}
+
+.foot__range {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-2xl);
+  overflow: hidden;
+}
+
+.foot__range--small {
+  display: none;
 }
 
 .foot__inner {
@@ -1039,6 +1059,11 @@
   all: unset;
   cursor: pointer;
   border-radius: var(--radius-card);
+}
+
+/* Hidden label: without this it lays out at display size, far past the container. */
+.foot__greet .sr-only {
+  font-size: var(--text-md);
 }
 
 .foot__greet:focus-visible {
@@ -1093,7 +1118,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 22rem));
   gap: var(--space-sm);
-  margin: var(--space-xl) 0 var(--space-2xl);
+  margin: 0 0 var(--space-2xl);
   padding: 0;
 }
 
@@ -1137,6 +1162,10 @@
 .social__icon svg {
   width: 20px;
   height: 20px;
+}
+
+.social:hover .social__url {
+  color: var(--color-ink-2);
 }
 
 .social:hover .social__icon {
@@ -1191,6 +1220,14 @@
 @media (max-width: 40rem) {
   .foot__links {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foot__range {
+    display: none;
+  }
+
+  .foot__range--small {
+    display: block;
   }
 }
 

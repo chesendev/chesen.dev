@@ -97,7 +97,11 @@ export function Contact() {
               {copied ? actions.copied : ""}
             </span>
           </div>
+        </div>
+      </div>
 
+      <div className="foot__band">
+        <div className="site-container">
           <ul className="foot__links">
             {links.map(({ label, url, icon: Icon }) => (
               <li key={label}>
@@ -133,6 +137,24 @@ export function Contact() {
           </p>
           <p className="foot__small foot__orange">{eggs.orange.footer}</p>
         </div>
+
+        {/* <use> rather than <img>: the drawing takes its colours from tokens.css */}
+        <svg
+          className="foot__range"
+          viewBox="0 0 2105 249"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <use href="/brand/zagros.svg#zagros" />
+        </svg>
+        <svg
+          className="foot__range foot__range--small"
+          viewBox="0 0 1178.8 249"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <use href="/brand/zagros-small.svg#zagros" />
+        </svg>
       </div>
     </footer>
   );

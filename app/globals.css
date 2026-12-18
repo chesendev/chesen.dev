@@ -1,7 +1,6 @@
-/* Hallmark · shape: Manifesto (draw 3d2214) · genre: modern-minimal · theme: Ultraviolet (by request) · redesign: full
- * hero: Stage · nav: floating pill · footer: statement · imagery: none · signature: the now card beside the hero, numbered in the accent · palette: brand v1.0.2 (docs/brand), peach accent on charcoal, terracotta accent on cream
- * axes: dark/grotesk/warm · fonts: Host Grotesk 700 (display), Schibsted Grotesk (body/ui), Martian Mono (mono/labels), Switzer Light Italic via Fontshare (accent: claim + contact heading only) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, text-led personal site without photos; anchored by the live now card beside the hero */
+/* Hallmark · genre: modern-minimal · theme: Dicle (by request)
+ * Signature: the numbered Now card refracts a quiet river behind the text.
+ * Host Grotesk headings, Schibsted Grotesk body, Martian Mono labels. */
 /* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched transition veil of this personal site */
 /* Hallmark · dismissed 25 · single-sentence display statement set at 28ch inside the claim panel on chesen.dev */
 /* Hallmark · waive 39b · button.foot__greet is one word inside the display-size contact statement · the say hello greeting is display type, so its height is the type line, not a control size */
@@ -10,7 +9,6 @@
 /* Hallmark · dropped mehdi osmanoğlu, selected work, about, toolbox, contact · the owner approved new heads: the year-one headline, work, log, stack and say hello */
 /* Hallmark · reworded "chesen.dev" to "01 chesen.dev" · Work GlassAccordionTrigger prepends the project index */
 /* Hallmark · note · components/liquid-glass/** is vendored, unedited Liquid Glass UI kit code (MIT); excluded from sloplint scope per glass-plan.md */
-/* Hallmark · waive 81 · four aria-hidden radial-gradient .backdrop__blob layers · ambient colour fields provide live backdrop refraction for Liquid Glass WebGL2 surfaces on chesen.dev */
 @import "tailwindcss";
 @import "./tokens.css";
 @source "../.overlay/app";
@@ -37,7 +35,6 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
   --font-display: var(--font-display);
-  --font-accent: var(--font-accent);
 }
 
 /* Konami overdrive — alternate single-hue green accent override (K7). */
@@ -186,149 +183,21 @@
   z-index: var(--z-base);
 }
 
-/* Ambient glass backdrop: radial gradients + large low-contrast type (no filter/rotate/shadows) */
+/* One static map under the glass. Only the matching theme and size are fetched. */
 .backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
   pointer-events: none;
-  user-select: none;
+  background: var(--dicle-map) center / 100% 100% no-repeat;
+  opacity: var(--dicle-opacity);
 }
 
-.backdrop__blob {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.backdrop__blob--1 {
-  top: -120px;
-  right: -120px;
-  width: 780px;
-  height: 780px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    var(--backdrop-blob-1) 0%,
-    transparent 68%
-  );
-  animation: backdrop-drift-a 26s ease-in-out infinite alternate;
-}
-
-.backdrop__blob--2 {
-  top: 260px;
-  left: -180px;
-  width: 720px;
-  height: 720px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    var(--backdrop-blob-2) 0%,
-    transparent 68%
-  );
-  animation: backdrop-drift-b 32s ease-in-out infinite alternate;
-}
-
-.backdrop__blob--3 {
-  top: 1080px;
-  right: 6%;
-  width: 820px;
-  height: 820px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    var(--backdrop-blob-3) 0%,
-    transparent 70%
-  );
-  animation: backdrop-drift-c 36s ease-in-out infinite alternate;
-}
-
-.backdrop__blob--4 {
-  bottom: 180px;
-  left: 12%;
-  width: 760px;
-  height: 760px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    var(--backdrop-blob-4) 0%,
-    transparent 70%
-  );
-  animation: backdrop-drift-a 30s ease-in-out infinite alternate-reverse;
-}
-
-.backdrop[data-paused="true"] .backdrop__blob {
-  animation-play-state: paused;
-}
-
-@keyframes backdrop-drift-a {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-44px, 36px, 0);
-  }
-  100% {
-    transform: translate3d(28px, -24px, 0);
-  }
-}
-
-@keyframes backdrop-drift-b {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(48px, -32px, 0);
-  }
-  100% {
-    transform: translate3d(-24px, 44px, 0);
-  }
-}
-
-@keyframes backdrop-drift-c {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-36px, -40px, 0);
-  }
-  100% {
-    transform: translate3d(32px, 28px, 0);
-  }
-}
-
-.backdrop__words {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-block: 112px 160px;
-}
-
-.backdrop__word {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: clamp(6rem, 19vw, 18rem);
-  line-height: 0.88;
-  letter-spacing: -0.04em;
-  color: var(--backdrop-type);
-  white-space: nowrap;
-}
-
-.backdrop__word--1 {
-  transform: translate3d(18%, 0, 0);
-}
-
-.backdrop__word--2 {
-  transform: translate3d(-6%, 0, 0);
-}
-
-.backdrop__word--3 {
-  transform: translate3d(12%, 0, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backdrop__blob {
-    animation: none;
+@media (max-width: 60rem) {
+  .backdrop {
+    background-size: cover;
+    background-position: 69% center;
+    opacity: 0.19;
   }
 }
 
@@ -491,12 +360,12 @@
 
 /* Hero: Stage + Now card */
 .hero {
-  min-height: calc(100svh - 60px);
+  min-height: calc(100svh - 40px);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-2xl);
   align-items: center;
-  padding-block: var(--space-2xl);
+  padding-block: clamp(52px, 7.45svh, var(--space-3xl));
 }
 
 .hero__text {
@@ -504,9 +373,9 @@
 }
 
 .hero h1 {
-  font-size: var(--text-display);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.25rem, min(5.7vw, 10.5svh), 5.45rem);
+  line-height: 1.005;
+  letter-spacing: -0.027em;
   text-transform: lowercase;
   max-width: 9ch;
   margin-bottom: var(--space-lg);
@@ -541,7 +410,7 @@
 
 .nowcard {
   color: var(--color-ink);
-  padding: var(--space-xl);
+  padding: clamp(28px, 2.4vw, var(--space-xl));
 }
 
 .nowcard__head {
@@ -553,7 +422,7 @@
 }
 
 .nowcard h2 {
-  font-size: var(--text-section);
+  font-size: clamp(36px, 3.12vw, 52px);
   line-height: 1;
   text-transform: lowercase;
   max-width: none;
@@ -575,10 +444,10 @@
 .nowcard__list li {
   counter-increment: n;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-columns: 2.65rem 1fr;
   border-top: var(--rule-hair) solid var(--color-rule);
-  padding-block: var(--space-lg);
-  font-size: var(--text-lg);
+  padding-block: clamp(var(--space-md), 2.35vh, var(--space-lg));
+  font-size: clamp(1rem, 1.21vw, 1.25rem);
   line-height: 1.45;
   color: var(--color-ink);
 }
@@ -599,29 +468,23 @@
 }
 
 .claim__panel {
-  background: var(--color-paper-2);
   color: var(--color-ink);
   border-radius: var(--radius-card);
-  box-shadow: inset 0 0 0 1px var(--color-rule);
   padding: var(--space-3xl) var(--space-xl);
 }
 
 .claim__text {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(2.5rem, 4.5vw + 0.75rem, 4.5rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
   text-transform: lowercase;
   color: var(--color-ink);
   max-width: 28ch;
+  font: 500 clamp(32px, 4.05vw, 65px) / 1.13 var(--font-body);
+  letter-spacing: -0.048em;
 }
 
 /* Work: full-width heading + aligned controls + GlassAccordion pills */
 .work {
   padding-block: var(--section-gap) var(--section-gap-s);
-  overflow-x: clip;
+  overflow: clip;
 }
 
 .work__accordion {
@@ -804,7 +667,7 @@
   padding: var(--space-xs) var(--space-md);
 }
 
-/* Kit: log + stack + languages as plain panels over the backdrop */
+/* Log, languages and stack */
 .kit {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -817,9 +680,7 @@
 .kit__log,
 .kit__stackcol {
   min-width: 0;
-  background: var(--color-paper-2);
   border-radius: var(--radius-card);
-  box-shadow: inset 0 0 0 1px var(--color-rule);
   padding: var(--space-xl);
 }
 
@@ -899,14 +760,14 @@
 }
 
 .kit__langs {
-  margin-top: var(--space-2xl);
+  margin-top: 48px;
 }
 
 .kit__langs h3 {
-  font-size: var(--text-title);
+  font-size: clamp(26px, 2.35vw, 36px);
   line-height: 1.2;
   text-transform: none;
-  margin-bottom: var(--space-sm);
+  margin-bottom: 20px;
 }
 
 .kit__langs p {
@@ -928,14 +789,14 @@
   font: 500 var(--text-sm) / 1 var(--font-ui);
   font-style: normal;
   color: var(--color-ink-2);
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--color-rule-2);
   padding: var(--space-2xs) var(--space-sm);
   white-space: nowrap;
 }
 
 .kit__level.is-native {
-  color: var(--color-ink);
+  color: var(--color-accent);
   background: var(--color-accent-soft);
   box-shadow: none;
 }
@@ -966,7 +827,7 @@
 }
 
 .foot__heart {
-  color: var(--color-accent);
+  color: var(--color-signature);
 }
 
 .mark-turn {
@@ -1008,32 +869,21 @@
 .foot {
   position: relative;
   z-index: var(--z-base);
-  padding-block: var(--section-gap-s) 0;
+  padding-top: var(--space-xl);
+  min-height: min(90svh, 940px);
+  padding-bottom: clamp(76px, 14vh, 180px);
 }
 
-/* Colours come from the .foot__band block in tokens.css. */
 .foot__band {
-  margin-top: var(--section-gap-s);
-  padding-top: var(--space-2xl);
-  background: var(--color-paper);
+  margin-top: clamp(var(--space-xl), 7vh, 84px);
+  padding-top: 0;
+  background: transparent;
   color: var(--color-ink-2);
-}
-
-.foot__range {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: var(--space-2xl);
-  overflow: hidden;
-}
-
-.foot__range--small {
-  display: none;
 }
 
 .foot__inner {
   border-top: var(--rule-hair) solid var(--color-rule);
-  padding-top: var(--section-gap-s);
+  padding-top: clamp(var(--space-2xl), 10vh, 132px);
 }
 
 .foot__head {
@@ -1045,14 +895,10 @@
 }
 
 .foot__statement {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(3.25rem, 6vw + 1rem, 6rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
   text-transform: lowercase;
   color: var(--color-ink);
+  font: 700 clamp(3.25rem, 6.1vw, 6rem) / 1.03 var(--font-display);
+  letter-spacing: -0.032em;
 }
 
 .foot__greet {
@@ -1091,13 +937,13 @@
 .foot__mail {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 20px;
   flex-wrap: wrap;
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
 }
 
 .foot__address {
-  font: var(--display-weight) var(--text-section) / 1.1 var(--font-display);
+  font: var(--display-weight) clamp(1.6rem, 3vw, 3.25rem) / 1.1 var(--font-display);
   letter-spacing: var(--tracking-display);
   color: var(--color-accent);
   text-decoration: underline;
@@ -1118,7 +964,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 22rem));
   gap: var(--space-sm);
-  margin: 0 0 var(--space-2xl);
+  margin: 0 0 clamp(44px, 7.5vh, var(--space-3xl));
   padding: 0;
 }
 
@@ -1127,9 +973,7 @@
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
-  border-radius: var(--radius-card);
-  background: var(--color-paper-2);
-  box-shadow: inset 0 0 0 1px var(--color-rule);
+  border-radius: 14px;
   color: var(--color-ink);
   text-decoration: none;
   transition:
@@ -1138,7 +982,7 @@
 }
 
 .social:hover {
-  background: var(--color-paper-3);
+  background: var(--color-paper-2);
   box-shadow: inset 0 0 0 1px var(--color-accent-soft);
 }
 
@@ -1153,8 +997,8 @@
   width: 44px;
   height: 44px;
   flex: none;
-  border-radius: calc(var(--radius-card) / 2);
-  background: var(--color-paper-3);
+  border-radius: 9px;
+  background: var(--color-rule);
   color: var(--color-ink);
   transition: color var(--dur-short) var(--ease-out);
 }
@@ -1221,23 +1065,16 @@
   .foot__links {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .foot__range {
-    display: none;
-  }
-
-  .foot__range--small {
-    display: block;
-  }
 }
 
 .foot__small {
-  color: var(--color-muted);
+  color: var(--color-ink-2);
   font-size: var(--text-sm);
 }
 
 .foot__orange {
   margin-top: var(--space-2xs);
+  color: var(--color-muted);
 }
 
 /* Command palette (GlassSearch) */
@@ -1272,10 +1109,6 @@
     gap: var(--space-md);
   }
 
-  .slab__tabs {
-    display: none;
-  }
-
   .nowcard,
   .work__card,
   .kit__log,
@@ -1296,6 +1129,195 @@
 
   .work__card-link {
     font-size: var(--text-xs);
+  }
+}
+
+.work [data-glass-host] > canvas {
+  max-height: calc(100% + 32px);
+  max-width: calc(100% + 32px);
+}
+
+.nowcard__list li:last-child {
+  padding-bottom: 0;
+}
+
+.claim__panel,
+.kit__log,
+.kit__stackcol,
+.social {
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--color-rule), 0 10px 40px var(--shadow);
+  backdrop-filter: blur(16px) saturate(128%);
+  -webkit-backdrop-filter: blur(16px) saturate(128%);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding-top: 80px;
+    gap: 52px;
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+    font-size: clamp(44px, 9vw, 68px);
+  }
+
+  .kit {
+    gap: var(--space-lg);
+  }
+
+  .kit__langs {
+    margin-top: var(--space-xl);
+  }
+
+  .kit__langs span,
+  .kit__what,
+  .log li {
+    font-size: 17px;
+  }
+
+  .kit__level {
+    font-size: 13px;
+  }
+
+  .foot {
+    min-height: calc(100svh - 86px);
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 525px) {
+  .slab {
+    padding: 0 var(--space-xs);
+  }
+
+  .slab__row {
+    gap: var(--space-2xs);
+  }
+
+  .nav-tabs button,
+  .nav-tabs [role="radio"] {
+    padding-inline: var(--space-xs) !important;
+    font-size: 12px !important;
+  }
+
+  .slab .mark-link {
+    width: 33px;
+  }
+
+  .nowcard__list li {
+    grid-template-columns: 2rem 1fr;
+  }
+
+  .nowcard__updated {
+    font-size: 10px;
+  }
+
+  .foot__mail {
+    gap: var(--space-md);
+  }
+
+  .foot__address {
+    font-size: 7.2vw;
+  }
+
+  .foot__statement {
+    font-size: 13vw;
+  }
+
+  .social {
+    padding-right: var(--space-sm);
+    gap: var(--space-sm);
+  }
+
+  .social__url {
+    font-size: clamp(11px, 3.3vw, 14px);
+    letter-spacing: -0.013em;
+  }
+
+  .kit__stack th {
+    width: 5rem;
+  }
+
+  .kit__langs p {
+    flex-wrap: wrap;
+  }
+
+  .kit__langs h3 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 11.5vw, 57px);
+  }
+}
+
+@media (max-width: 375px) {
+  .slab__row {
+    gap: var(--space-3xs);
+  }
+
+  .nowcard,
+  .kit__log,
+  .kit__stackcol {
+    padding: 20px;
+  }
+
+  .hero {
+    padding-top: 68px;
+  }
+}
+
+@media (max-width: 360px) {
+  .social__icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .social {
+    padding: var(--space-sm) var(--space-xs);
+    gap: var(--space-xs);
+  }
+
+  .social__arrow {
+    width: 15px;
+  }
+}
+
+@media (min-width: 961px) {
+  .kit {
+    padding-block: 48px 80px;
+  }
+
+  .kit__log,
+  .kit__stackcol {
+    padding: 28px;
+  }
+
+  .kit__langs {
+    margin-top: 28px;
+  }
+
+  .kit__langs h3 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .kit__langs p,
+  .log li {
+    padding-block: var(--space-sm);
+  }
+
+  .log li,
+  .kit__langs span {
+    font-size: clamp(16px, 1.18vw, 20px);
+  }
+
+  .kit h2 {
+    margin-bottom: 20px;
+  }
+
+  .work {
+    padding-top: 92px;
   }
 }
 

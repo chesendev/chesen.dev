@@ -1,9 +1,9 @@
 export type Theme = "ember" | "daylight";
 
-/** Browser bar colours: --charcoal and --cream from tokens.css (a meta tag cannot read var()). */
+/** Browser bar colours: match --color-paper from tokens.css (a meta tag cannot read var()). */
 export const THEME_COLOR: Record<Theme, string> = {
-  ember: "#191919",
-  daylight: "#fff3e8",
+  ember: "#0c172a",
+  daylight: "#f6f9fc",
 };
 
 const STORAGE_KEY = "chesen:theme";
@@ -76,7 +76,7 @@ export function subscribeTheme(onChange: () => void): () => void {
     }
   };
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
+    if (e.key === STORAGE_KEY || e.key === null) {
       applyTheme(resolveTheme(), false);
     }
   };

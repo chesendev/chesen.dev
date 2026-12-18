@@ -27,11 +27,6 @@ const martianMono = Martian_Mono({
   display: "swap",
 });
 
-// Switzer Light Italic. Its licence keeps the files out of a public repository,
-// so it comes from Fontshare's own embed and never from next/font/local.
-const SWITZER_CSS =
-  "https://api.fontshare.com/v2/css?f[]=switzer@301&display=swap";
-
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
@@ -137,8 +132,6 @@ export default function RootLayout({
         />
         <div id="mode-veil" aria-hidden="true" />
         {children}
-        {/* last in the body: a slow font host never holds back the page */}
-        <link rel="stylesheet" href={SWITZER_CSS} />
       </body>
     </html>
   );

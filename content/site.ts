@@ -212,7 +212,7 @@ export const eggs = {
       "chesen.now()       what I'm doing now",
       "chesen.hire()      email + linkedin, email copied",
       "chesen.discover()  a summer route",
-      "chesen.story()     why everything's orange",
+      "chesen.story()     how the site uses color",
       "",
       "some commands don't show up until you type them exactly.",
       "try: git blame",
@@ -239,18 +239,18 @@ export const eggs = {
     human: "this route doesn't exist.",
     backHome: "back home",
   },
-  /** Why the accent is orange: one fixed piece per place. */
+  /** Accent color notes for the console, command palette, and footer. */
   orange: {
     /** `chesen.story()`, one console line each. */
     story: [
-      "as a baby, my clothes and toys were all orange.",
-      "I never grew out of it.",
-      "even claude is orange. I rest my case.",
+      "Each theme uses one accent color.",
+      "It highlights the primary button, links, and list numbers.",
+      "Keyboard focus has its own color token.",
     ],
     /** Toast for the hidden ⌘K command `orange` / `why orange`. */
-    palette: "orange since 2006. claude's orange too. great minds.",
+    palette: "The accent draws attention to the primary action.",
     /** Quiet line under the footer colophon; screen only. */
-    footer: "orange since 2006.",
+    footer: "One accent per theme.",
   },
   overdrive: "overdrive for 8s. the orange will be back.",
   print: {

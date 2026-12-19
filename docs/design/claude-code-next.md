@@ -74,8 +74,8 @@ Hedef: Lighthouse mobil Performance ≥ 85, TBT < 600 ms, CLS 0. Ölçümü 3 ke
 
 ### 4. Faz 6: GitHub profil README (`chesendev/chesendev`)
 
-- Yerel repo: `C:\Users\Mehdi\dev\projects\chesendev`. Görsel üretimi:
-  `C:\Users\Mehdi\dev\projects\chesendev-glass` (Vite + kit; `shot.cjs` ekran görüntüsü alır).
+- Yerel repo: `%USERPROFILE%\dev\projects\chesendev`. Görsel üretimi:
+  `%USERPROFILE%\dev\projects\chesendev-glass` (Vite + kit; `shot.cjs` ekran görüntüsü alır).
 - Hero ve work kartlarını yeni sitenin tasarımıyla yeniden üret: yeni fontlar, ember koyu ve
   daylight açık zemin, cam kartlar. İki sürüm (koyu/açık), README'de
   `<picture><source media="(prefers-color-scheme: dark)" …><img …></picture>`. README'de

@@ -1072,11 +1072,6 @@
   font-size: var(--text-sm);
 }
 
-.foot__orange {
-  margin-top: var(--space-2xs);
-  color: var(--color-muted);
-}
-
 /* Command palette (GlassSearch) */
 .palette-backdrop {
   position: fixed;
@@ -1589,7 +1584,6 @@
   .claim,
   .hero__text,
   .foot,
-  .foot__orange,
   .btn,
   .nowcard__updated {
     display: none !important;

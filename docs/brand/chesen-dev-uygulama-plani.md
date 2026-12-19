@@ -52,7 +52,6 @@ Yalnızca `app/tokens.css` değişir. Token adları korunur, değerler değişir
 - Karışım token'ları hem `:root` hem `[data-backdrop="daylight"]` bloğunda yeniden yazılır, çünkü özel özellikler tanımlandıkları yerde çözülür.
 - `--color-error`, `--color-success`, overdrive yeşilleri ve baskı bloğu olduğu gibi kalır. Bu renklerin yeni zeminde kontrastı ölçülür, 4,5:1'in altındaysa yalnızca açıklığı ayarlanır.
 - `--mark-*` token'ları yeni paletten beslenmeye devam eder. `Mark.tsx`'e dokunulmaz.
-- Keep the accent description in `--why-orange` consistent with the console, command palette, and footer copy in `content/site.ts`. Ask the site owner before changing this copy.
 
 **Kabul:** İki temada her metin ve zemin çifti ölçüldü, ana metin en az 4,5:1, anlam taşıyan sınır en az 3:1. `globals.css` ve bileşenlerde token dışında renk kalmadı.
 

@@ -18,7 +18,7 @@ Depodaki `AGENTS.md`, `docs/design/redesign-plan.md` § 4–5 (Hallmark) ve Liqu
 | 1 · Şimdi | 1. Renk token'ları ve köşe yarıçapı | Yapılacak |
 | 1 · Şimdi | 2. Backdrop ve cam tonu | Yapılacak |
 | 1 · Şimdi | 3. `theme-color` | Yapılacak |
-| 1 · Şimdi | 4. Contact: terracotta bant ve Zagros | Zagros SVG onayını bekliyor |
+| 1 · Şimdi | 4. Contact band and mountain panorama | Pending approval of the SVG artwork |
 | 1 · Şimdi | 5. Vurgu fontu: Switzer | Yapılacak |
 | 1 · Depo dışı | 6. Alan adı yönlendirmeleri | Kullanıcı yapar |
 | 2 · Ertelendi | 7. Font sadeleştirme | Koşula bağlı |
@@ -52,7 +52,6 @@ Yalnızca `app/tokens.css` değişir. Token adları korunur, değerler değişir
 - Karışım token'ları hem `:root` hem `[data-backdrop="daylight"]` bloğunda yeniden yazılır, çünkü özel özellikler tanımlandıkları yerde çözülür.
 - `--color-error`, `--color-success`, overdrive yeşilleri ve baskı bloğu olduğu gibi kalır. Bu renklerin yeni zeminde kontrastı ölçülür, 4,5:1'in altındaysa yalnızca açıklığı ayarlanır.
 - `--mark-*` token'ları yeni paletten beslenmeye devam eder. `Mark.tsx`'e dokunulmaz.
-- `--why-orange` yorumu ve `content/site.ts`'teki turuncuya dair metinler kullanıcıya sorulmadan değiştirilmez.
 
 **Kabul:** İki temada her metin ve zemin çifti ölçüldü, ana metin en az 4,5:1, anlam taşıyan sınır en az 3:1. `globals.css` ve bileşenlerde token dışında renk kalmadı.
 
@@ -71,11 +70,11 @@ Yalnızca `app/tokens.css` değişir. Token adları korunur, değerler değişir
 
 **Kabul:** Telefonda tarayıcı çubuğu ilk açılışta ve tema düğmesine basınca doğru renge geçiyor.
 
-### 4 · Contact bandı ve Zagros
+### 4 · Contact band and mountain panorama
 
-- Depoda Zagros SVG'si yok. Önce rehberin 05 bölümüne göre bir taslak çizilir: `public/brand/zagros.svg` ve küçük ekran için çizgisi azaltılmış `public/brand/zagros-small.svg`. LinkedIn kartı görseli varsa referans alınır. Taslak kullanıcıya gösterilir ve onay beklenir.
+- Review `public/brand/mountain-panorama.svg` and the simplified `public/brand/mountain-panorama-small.svg` against section 05 of the guide. Use the LinkedIn card as a reference if available. Present the artwork for approval before integration.
 - Onaydan sonra `Contact.tsx` içindeki alt bölüm sayfanın tek terracotta bandı olur. Bant içinde metin, bağlantı ve odak halkası krem kalır.
-- Zagros bandın alt kenarına sıfır oturur, metnin arkasına taşmaz. SVG'de `aria-hidden="true"` ve `focusable="false"` bulunur.
+- Align the panorama with the bottom edge of the band and keep it clear of the text. Set `aria-hidden="true"` and `focusable="false"` on the decorative SVG.
 - 320 px genişlikte iki zirve de görünür. Görünmüyorsa küçük sürüm kullanılır.
 - Metinler `content/site.ts`'ten gelir. Yeni metin gerekirse kullanıcıya sorulur.
 
@@ -88,7 +87,7 @@ Yalnızca `app/tokens.css` değişir. Token adları korunur, değerler değişir
 - `layout.tsx` içinde `Instrument_Serif` içe aktarımı, tanımı ve `className`'deki değişkeni kaldırılır. `<head>` betiklerine dokunulmaz. Gömme bağlantısı betiklerden ayrı eklenir ya da `globals.css` içinde yüklenir.
 - `--font-accent: "Switzer", var(--font-host-grotesk), sans-serif;` Baskı bloğundaki Georgia yedeği kalır.
 - Vurgu anlarında `font-style: italic` ve 300–400 ağırlık kullanılır.
-- Karakter testi: “Mehdi Osmanoğlu · İzmir · Amed · Hebûn · Rê” ve sitedeki selamlama dillerinin tamamı. Eksik karakter varsa durulur ve kullanıcıya bildirilir.
+- Test the full set of greeting languages and the glyphs `Çç Ğğ İı Öö Şş Üü Êê Îî Ûû ·`. Stop and report missing glyphs before proceeding.
 
 **Kabul:** Depoda Switzer dosyası yok. “say hello.” ve diğer vurgu anları Switzer Italic ile görünüyor. Font yüklenmezse yedek düzgün. CLS artmadı.
 
@@ -117,7 +116,7 @@ curl -sI http://osmanog.lu/ | grep -iE "^(HTTP|location)"
 - `--display-weight` 700'den 600'e iner. Sitede 400, 500 ve 600 dışında ağırlık kalmaz.
 - Başlıklarda `text-wrap: balance`, gövdede `text-wrap: pretty`, tarih ve tablolarda `tabular-nums`.
 
-**Kabul:** Aynı genişlikte önceki ve sonraki başlık satırı karşılaştırıldı. Düzen kayması yok. “Mehdi Osmanoğlu · İzmir · Amed · Hebûn · Rê” satırı her ağırlıkta doğru görünüyor.
+**Acceptance.** Compare heading wraps at the same viewport width and check for layout shifts. Verify that `Çç Ğğ İı Öö Şş Üü Êê Îî Ûû ·` renders correctly at each weight.
 
 ## Her faz sonunda kabul kontrolü
 

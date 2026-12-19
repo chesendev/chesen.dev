@@ -114,12 +114,6 @@ const HIDDEN: HiddenCommand[] = [
     triggers: ["deutsch"],
     run: () => toast(eggs.palette.deutsch),
   },
-  {
-    id: "egg-orange",
-    label: "orange",
-    triggers: ["orange", "why orange"],
-    run: () => toast(eggs.orange.palette),
-  },
   ...eggs.greetings.map((greeting) => ({
     id: `egg-greet-${greeting.lang}`,
     label: greeting.text,

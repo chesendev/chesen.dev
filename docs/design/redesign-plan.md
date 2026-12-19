@@ -96,7 +96,7 @@ Skill: `~/.agents/skills/hallmark` (`SKILL.md`, `references/themes/ultraviolet.m
 
 ```bash
 export CHROME_PATH="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
-export HALLMARK_PUPPETEER="C:/Users/Mehdi/AppData/Roaming/npm/node_modules/hyperframes"
+export HALLMARK_PUPPETEER="%USERPROFILE%/AppData/Roaming/npm/node_modules/hyperframes"
 npx next dev -p 3456   # ayrı terminalde
 node ~/.agents/skills/hallmark/scripts/sloplint.mjs app/globals.css app/tokens.css --genre modern-minimal --render --url http://localhost:3456/
 ```

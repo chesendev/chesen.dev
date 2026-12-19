@@ -9,7 +9,7 @@ tags: [chesen, branding, design-system]
 
 # chesen.
 
-*Swiss precision. Kurdish heritage. Digital craftsmanship.*
+*Swiss typography, contour lines, and a single accent color.*
 
 **Mehdi Osmanoğlu · chesen.dev · Görsel kimlik rehberi v1.0.2**
 
@@ -21,17 +21,17 @@ Bu rehber yavaş değişen marka kararlarını tutar. chesen.dev'e özgü dosya,
 
 ## 01 / Kimlik
 
-**Ana imza, terracotta zemin üzerinde chesen. ve Zagros panoramasıdır.** Logo ilk bakışta okunur. Dağların kıvrımları alt kenarı takip eder ve kişisel coğrafyaya sessizce gönderme yapar. İkisi arasındaki boşluğu koru.
+**Set the chesen. wordmark above a mountain panorama on a terracotta background.** Keep a clear gap between the letters and the ridgeline so the name stays legible at small sizes.
 
-İlk bakışta **chesen.** yazısı, ikinci bakışta terracotta nokta, yakından bakınca bir dağın eş yükselti eğrileri. Kimliğin üç ölçekte de çalışmasını istiyoruz. Küçük bir profil görselinde tek bir işaret yeterli. Geniş bir kapakta coğrafyaya ve hikâyeye yer açabiliriz.
+The reader should notice the **chesen.** wordmark first, then the terracotta dot, then the fine contour lines. Use a single mark for small profile images. Reserve the full panorama for wide covers.
 
 | Referans | Benimsediğimiz özellik | Chesen'daki karşılığı |
 | --- | --- | --- |
 | Swiss International Style (Müller-Brockmann, *Grid Systems*; Ruder, *Typography*) | Izgara, sola hizalama, tek vurgu, boşluk ve ağırlıkla hiyerarşi | 12 sütunlu asimetrik ızgara, sola yaslı başlıklar, tema başına tek vurgu rengi |
-| [RETINAA](https://retinaa.ch/work/new-swiss-passport) | Coğrafyayı kimliğin parçası yapan grafik anlatım | Zagros'un kıvrımlarından ilham alan çizgiler ve asimetrik sayfa düzeni |
+| [RETINAA](https://retinaa.ch/work/new-swiss-passport) | Landscape as a compositional element | Contour lines follow the slope of the ridge and balance the asymmetric layout. |
 | [Swiss Typefaces](https://www.swisstypefaces.com/read/swiss-passport/) | Harf biçimi, aralık ve ağırlıkla hiyerarşi | Sıkı dizilmiş küçük harfli logo, açık ve okunaklı başlıklar |
 | [Vercel](https://vercel.com/) | Teknik içeriği öne çıkaran bilgi yoğunluğu | Kolay taranan proje listeleri, kısa etiketler, ölçülü etkileşimler. Görünümü (Geist, koyu cam kartlar, gradyan ağlar) alınmaz. |
-| Kürt kültürü ve kişisel coğrafya | Aidiyeti anlatan özgün semboller | Mezopotamya, Zagros ve gerektiğinde Amed surlarının silüeti |
+| Topographic illustration | Depth through line spacing | Group the contours along the lower edge and leave the area around the wordmark clear. |
 
 Referanslardan kompozisyon ilkelerini al. İsviçre haçı, pasaport ibareleri ve başka markaların logoları Chesen kimliğine ait değildir.
 
@@ -182,18 +182,18 @@ Hiyerarşiyi önce boyut, ağırlık ve boşlukla kur. Ton gerekiyorsa yukarıda
 
 | Motif | Çizim ilkesi | Uygun yer |
 | --- | --- | --- |
-| Zagros ve Mezopotamya | Birbirini kesmeyen eş yükselti eğrileri. Bir kenardan kadraja giren tek bir çizgi grubu. | Site açılışı, GitHub banner, sunum kapağı |
+| Mountain contours | Draw a single group of contour lines that enter from one edge and never cross. | Website hero, GitHub banner, presentation cover |
 | Yörünge | Az sayıda meridyen, tek eğik elips ve bir düğüm noktası | Sistemler, bağlantılar ve teknoloji projeleri |
 | Terracotta nokta | Logodaki daireyi bir kez tekrarla | İmza, terminal imleci, yörünge düğümü |
 | Teknik piktogram | Tutarlı çizgi ağırlığı, az parça, açık iç boşluk | Proje ikonu, sticker, navigasyon |
 
 Bir yüzeyde bir ana motif seç. Serbest çizilmiş topoğrafyayı gerçek bir bölgenin ölçülmüş haritası gibi sunma.
 
-### İmza motifi · Zagros
+### Signature motif · Mountain panorama
 
 Alçak ve uzun bir silüet çiz. Soldaki daha küçük zirveden ortada bir vadiye in, sağda daha yüksek bir sırtla yüksel. Dağların içindeki ince şeftali çizgiler yamaçların yönünü izlesin. Terracotta dolgu arka planla bütünleşsin. Motif küçüldüğünde önce çizgi sayısını azalt, iki zirve arasındaki farkı koru.
 
-Amed surları, orbital küre ve geliştirici sembolleri bağımsız sticker koleksiyonunda kalır. Bu seçim yalnızca dijital kartın kompozisyonunu sınırlar.
+Keep the wall silhouette, orbital sphere, and developer icons in the separate sticker set. The two-element layout applies only to the digital card.
 
 ## 06 / Hareket ve cam
 
@@ -230,13 +230,13 @@ Teknik ayrıntılar metnin okunmasını engellediğinde önce dekorasyonu azalt.
 - **Üst menü** — Sol üstte chesen. imzası. work / about / contact sekmeleri, ⌘K ve tema düğmesi cam kontrollerdir.
 - **Açılış** — Solda “computer science student, year one” ve Java / Spring Boot tanıtımı, sağda numaralı now listesi. Listeyi düz zeminde, 1 px ayraçlarla tut.
 - **Work ve About** — Açılır proje detaylarını, log ve stack tablolarını koru. Tarihleri ve sıra numaralarını aynı dikey çizgide hizala.
-- **Contact** — “say hello.” ve e-posta bağlantısının altında sayfanın tek terracotta bandı ve tek Zagros panoraması. Dağlar iletişim metninin arkasına taşmasın. Dekoratif SVG ekran okuyucudan gizlenir.
+- **Contact** — Place the mountain panorama along the bottom of the single terracotta band below the greeting and email link. Keep the contours clear of the text and hide the decorative SVG from screen readers.
 
 Dosya değişiklikleri, sıra ve kabul kontrolleri `chesen-dev-uygulama-plani.md` içindedir. Depodaki `AGENTS.md`, Hallmark kuralları ve Liquid Glass kit kuralları bu rehberle birlikte bağlayıcıdır. Çakışmada depo kuralı geçerlidir ve çakışma rehbere sürüm notuyla işlenir.
 
 ### GitHub
 
-Profil README kapağında solda **chesen.**, sağ alt kenarda Zagros panoramasından bir kesit kullan. Altında gerçek metinle kısa tanıtım ve öne çıkan üç proje olsun. Her proje için ne yaptığı ve nasıl denenebileceği açıkça yazılsın. Üç proje çalışır ve belgelenmiş durumda değilse kapak bekler. Önce projeler. Repo kapaklarında aynı hizayı koru, proje adını ve tek bir motifi değiştir. Açık ve koyu temada kontrol et. Görsellere alternatif metin ekle.
+Place **chesen.** on the left of the profile README cover and crop the mountain panorama along the lower right edge. Below the cover, use live text for the introduction and three featured projects. Explain what each project does and how to try it. Publish the cover once all three projects work and have documentation. Keep the same alignment on repository covers, changing only the project name and motif. Check both themes and provide alt text for the images.
 
 ### LinkedIn
 
@@ -248,7 +248,7 @@ Kartın arka yüzünde yalnızca iki öğe kullan. Ölçüler onaylanan ekran g�
 | --- | --- |
 | Zemin | Düz terracotta `#78260C`. Üst alan boş kalır. |
 | **chesen.** | Sticker varyantı (bkz. 02). Kartın yatay ve dikey merkezinde, düz, kart genişliğinin yaklaşık %37'si. |
-| Zagros | Alt kenara sıfır, yatayda ortalı, kart genişliğinin yaklaşık %95'i. En yüksek zirve kart yüksekliğinin yaklaşık %20'sine ulaşır. |
+| Mountain panorama | Center the artwork along the bottom edge at approximately 95% of the card width. The highest peak should reach about 20% of the card height. |
 | Boşluk | Logo ile en yüksek zirve arasında kart yüksekliğinin yaklaşık %20'si kadar açık alan kalır. |
 
 Kartın arkasına ek yazı, slogan, QR kod veya başka sticker yerleştirme. Telefon önizlemesinde iki “e” harfinin içini, sondaki noktanın krem konturunu ve dağların köşelerde nasıl kesildiğini kontrol et.
@@ -257,7 +257,7 @@ Kartın arkasına ek yazı, slogan, QR kod veya başka sticker yerleştirme. Tel
 
 #### Profil banner'ı · Öneri
 
-Terracotta alanı geniş tut. Profil fotoğrafının kaplayabileceği sol alt bölgeyi boş bırak. Logoyu görünür alana hizala ve Zagros çizgilerini sağ alt kenar boyunca uzat. Masaüstü ve mobil kırpmasını ayrı kontrol et.
+Keep the terracotta field wide. Leave the lower left corner clear for the profile photo. Align the wordmark with the visible area and extend the contour lines along the lower right edge. Check desktop and mobile crops separately.
 
 ### Diğer yüzeyler
 
@@ -275,7 +275,7 @@ Terracotta alanı geniş tut. Profil fotoğrafının kaplayabileceği sol alt b�
 Tek bir ana SVG yoksa her yüzey elle yeniden çizilir ve zamanla birbirinden kayar. Yeni bir yüzeye geçmeden önce şu sırayla tamamla:
 
 1. Logo ana SVG'si, üç varyantla: açık, koyu, sticker.
-2. Zagros ana SVG'si: tam panorama ve küçük boy için çizgisi azaltılmış sürüm.
+2. Mountain panorama SVGs for wide and narrow layouts. Use fewer contour lines in the smaller version.
 3. Noktalı “c” favicon'u: 16, 32 ve 180 px önizlemeleriyle.
 
 ### Depo yapısı
@@ -287,7 +287,7 @@ Tek bir ana SVG yoksa her yüzey elle yeniden çizilir ve zamanla birbirinden ka
 | `README.md` | Bu rehber ve sürüm geçmişi |
 | `tokens/` | Renk, yazı, boşluk ve hareket değerleri |
 | `assets/marks/` | Logo varyantları, M imzası, monogram |
-| `assets/motifs/` | Zagros, orbital çizimler |
+| `assets/motifs/` | Mountain panorama and orbital illustrations |
 | `templates/` | GitHub, LinkedIn, CV, sunum ve video şablonları |
 | `examples/` | Onaylanmış uygulamaların küçük önizlemeleri |
 | `prompts/` | Göreve özgü üretim metinleri, marka rehberinden ayrı tutulur |
@@ -319,7 +319,7 @@ v1.0 donduruldu. Değişiklik yalnızca gerçek bir yüzey uygulanırken çıkan
 - **v1.0.1 · 17 Aralık 2026** — chesen.dev deposu okundu ve rehber yayındaki sisteme uyarlandı. Token adları `app/tokens.css` ile eşleşti. Cam kuralı Liquid Glass UI kitine göre yeniden yazıldı. Backdrop gradyanı tek istisna oldu. Üst etiket, depodaki Hallmark kuralı nedeniyle kaldırıldı.
 - **v1.0 · 17 Aralık 2026** — Rehber donduruldu. Uygulama adımları ayrı plana taşındı. Geist geçişi iptal edildi; Host Grotesk tek ana aile oldu, Schibsted Grotesk kaldırıldı. Sticker logo varyantı ve alan adı stratejisi tanımlandı. İkincil metin, sınır ve ayraç tonları ölçülmüş kontrastla eklendi. Terracotta panel ve tipografik ayrıntı kuralları eklendi. İki Swiss design skill'i incelendi (Ek A).
 - **v0.3 · 17 Aralık 2026** — Canlı site ve depo incelendi. Web tipografisi, iki tema, ortak cam navigasyon, hareket ve ekran ölçüleri için uygulama önerileri eklendi.
-- **v0.2 · 17 Aralık 2026** — LinkedIn kartındaki iki öğeli düzen referans alındı. Zagros panoraması ana motif olarak seçildi. Site, GitHub ve LinkedIn banner önerileri buna göre güncellendi.
+- **v0.2 · 17 Aralık 2026** — The two-element LinkedIn card established the mountain panorama as the primary motif. The website and banner guidelines now follow that composition.
 - **v0.1 · 17 Aralık 2026** — Marka dili, renkler, tipografi ve motif koleksiyonu tanımlandı.
 
 ## Ek A / Swiss design skill değerlendirmesi

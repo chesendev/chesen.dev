@@ -50,7 +50,7 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  /* Dicle · dark */
+  /* Backdrop · dark */
   --color-signature: #d78245;
   --color-paper: #0c172a;
   --color-paper-2: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
@@ -60,8 +60,6 @@
   --color-muted: #b6c5d9;
   --color-rule: #c7e4ff26;
   --color-rule-2: #d8ebff58;
-  /*! orange since 2006. claude's orange too. clearly we both have taste. */
-  --why-orange: "orange since 2006. claude's orange too. clearly we both have taste.";
   --color-accent: #97deda;
   --color-accent-deep: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink));
   --color-accent-soft: #77d7d525;
@@ -94,8 +92,8 @@
   --surface: rgba(21, 39, 63, 0.63);
   --rim: #e1f9ff32;
   --shadow: #030c1c24;
-  --dicle-opacity: 0.28;
-  --dicle-map: url("/brand/dicle-dark.webp");
+  --backdrop-opacity: 0.28;
+  --backdrop-image: url("/brand/backdrop-dark.webp");
 }
 
 :root[data-backdrop="daylight"] {
@@ -125,17 +123,17 @@
   --surface: #ffffff80;
   --rim: #ffffffdf;
   --shadow: #2446720c;
-  --dicle-opacity: 0.31;
-  --dicle-map: url("/brand/dicle-light.webp");
+  --backdrop-opacity: 0.31;
+  --backdrop-image: url("/brand/backdrop-light.webp");
 }
 
 @media (max-width: 40rem) and (orientation: portrait) {
   :root {
-    --dicle-map: url("/brand/dicle-dark-mobile.webp");
+    --backdrop-image: url("/brand/backdrop-dark-mobile.webp");
   }
 
   :root[data-backdrop="daylight"] {
-    --dicle-map: url("/brand/dicle-light-mobile.webp");
+    --backdrop-image: url("/brand/backdrop-light-mobile.webp");
   }
 }
 

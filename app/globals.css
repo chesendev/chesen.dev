@@ -1,5 +1,5 @@
-/* Hallmark · genre: modern-minimal · theme: Dicle (by request)
- * Signature: the numbered Now card refracts a quiet river behind the text.
+/* Hallmark · genre: modern-minimal · theme: contour backdrop
+ * Signature: the numbered Now card refracts the background artwork.
  * Host Grotesk headings, Schibsted Grotesk body, Martian Mono labels. */
 /* Hallmark · waive 24b · one -5px margin offset on a 10px centered indicator · exact half-width optical centering on the untouched transition veil of this personal site */
 /* Hallmark · dismissed 25 · single-sentence display statement set at 28ch inside the claim panel on chesen.dev */
@@ -189,8 +189,8 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: var(--dicle-map) center / 100% 100% no-repeat;
-  opacity: var(--dicle-opacity);
+  background: var(--backdrop-image) center / 100% 100% no-repeat;
+  opacity: var(--backdrop-opacity);
 }
 
 @media (max-width: 60rem) {
@@ -1072,11 +1072,6 @@
   font-size: var(--text-sm);
 }
 
-.foot__orange {
-  margin-top: var(--space-2xs);
-  color: var(--color-muted);
-}
-
 /* Command palette (GlassSearch) */
 .palette-backdrop {
   position: fixed;
@@ -1589,7 +1584,6 @@
   .claim,
   .hero__text,
   .foot,
-  .foot__orange,
   .btn,
   .nowcard__updated {
     display: none !important;

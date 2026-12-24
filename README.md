@@ -1,41 +1,48 @@
 # chesen.dev
 
-## Concept — SIGNAL
+Personal site of **Mehdi "Chesen" Osmanoğlu**, computer science student at Dokuz Eylül
+University (İzmir, 2025 to 2030). Java and Spring Boot backend at the core.
 
-> One serif voice for the human, one mono voice for the machine.
-> A live signal field answers your cursor; everything else is restraint —
-> hairlines, vertical rhythm, and a single signal color (#FEBD11) instead of decoration.
-> The site behaves like an instrument: ⌘K drives it, the konami code overclocks it,
-> and every word on the page lives in one typed content file.
+Live at **[chesen.dev](https://chesen.dev)**. Designed and built from zero, no template.
 
-Personal site of **Mehdi "Chesen" Osmanoğlu** — computer science student
-(Dokuz Eylül University, İzmir · 2025–2030). Java and Spring Boot at the core,
-exploring blockchain along the way.
+## Design
+
+- **Contour backdrop.** Topographic line artwork behind the page: deep navy and teal in the
+  dark theme, pale blue in the light one, with lighter files for phones.
+- **Liquid Glass controls.** Buttons, the project accordion, the command palette, toasts and the
+  numbered *now* card are glass that bends the artwork behind it.
+- **Type.** Host Grotesk for headings, Schibsted Grotesk for text, Martian Mono for labels.
+- **Accessible.** Visible focus rings, full keyboard use, and reduced motion is respected.
 
 ## Stack
 
-- **Next.js 16** (App Router, RSC, static export) · **TypeScript strict**
-- **Tailwind CSS v4** (CSS-first `@theme` tokens) · **Framer Motion** (transform/opacity only)
-- Zero other runtime dependencies. Deploys anywhere static files are served
-  (GitHub Pages via `CNAME` today; Vercel-ready as-is).
+- **Next.js 16** (App Router, static export) · **React 19** · **TypeScript**
+- **Tailwind CSS v4** with CSS custom properties as design tokens · **Framer Motion**
+- **Liquid Glass UI** components, vendored in `components/liquid-glass/` · **Hugeicons**
+- **GitHub Actions** builds `main` and publishes it to GitHub Pages
 
 ## Architecture
 
 | Path | Purpose |
 | --- | --- |
-| `content/site.ts` | Single source of truth for every word, link, and project |
-| `app/components/SignalField.tsx` | Signature visual — 60fps canvas grid, cursor ripple, pauses offscreen, static under reduced-motion |
-| `app/components/CommandPalette.tsx` | ⌘K palette: navigate, copy email, links, barrel roll |
-| `app/components/Fx.tsx` | Console greeting, konami overdrive, toast |
-| `app/opengraph-image.tsx` · `sitemap.ts` · `robots.ts` · `icon.svg` | Generated metadata suite |
+| `content/site.ts` | Single source of truth for every word, link and project |
+| `app/tokens.css` | Colours, type scale, spacing and motion for both themes |
+| `app/globals.css` | Layout and component styles |
+| `app/components/` | Page sections, command palette, theme and hidden touches |
+| `components/liquid-glass/` | Liquid Glass UI kit, kept unedited |
+| `public/brand/` | Backdrop artwork |
+| `app/opengraph-image.tsx` · `sitemap.ts` · `robots.ts` · `icon.svg` | Generated metadata |
+| `docs/` · `DECISIONS.md` · `ROADMAP.md` | Brand guide, design notes, decisions and plans |
 
 ## Commands
 
 ```bash
+npm install
 npm run dev     # develop
-npm run build   # static export → out/
+npm run lint
+npm run build   # static export to out/
 ```
 
-## Easter eggs
+## Hidden touches
 
-Open the console. Press ⌘K. Try ↑↑↓↓←→←→BA.
+Press ⌘K or Ctrl+K. Try ↑↑↓↓←→←→BA. Open the console and type `chesen.help()`. Print the page.

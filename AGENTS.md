@@ -6,17 +6,18 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # chesen.dev: ajanlar için brifing
 
-Bu dosya repoda çalışan her ajan içindir (Antigravity, Claude Code ve diğerleri). Başlamadan
-önce sırayla oku:
+Bu dosya repoda çalışan her ajan içindir (Antigravity, Claude Code ve diğerleri). Başlarken
+`HANDOFF.md`'yi oku. Ötekileri yalnızca işin gerektirdiğinde aç:
 
-1. `docs/design/glass-plan.md`: süren Liquid Glass sürümü; kararlar, fazlar, devir notu.
-2. `docs/design/antigravity-next.md`: Antigravity'ye verilen son görev.
-3. `docs/design/redesign-plan.md`: yayındaki tasarımın kaydı ve kuralları (§ 4, § 5 hâlâ geçerli).
-4. `docs/design/mockup/`: yayındaki tasarımın statik hâli.
-5. `.claude/skills/liquid-glass/SKILL.md`: Liquid Glass UI kitinin skill'i (cam bileşen yazmadan önce).
-6. `docs/brand/chesen-design-system.md`: marka rehberi (renk, tipografi, motif, sınırlar).
-7. `docs/brand/chesen-dev-uygulama-plani.md`: rehberin bu depodaki uygulama planı.
-8. `.overlay/AGENTS.md` (varsa; git dışı, private): overlay'in notları ve bekleyen işler.
+- **Cam bileşen yazarken:** `.claude/skills/liquid-glass/SKILL.md` (Liquid Glass UI kitinin skill'i) ve
+  `docs/design/glass-plan.md` § 6 (kurallar). Planın fazları bitti; § 10 devir notudur.
+- **Düzen ya da görsel değiştirirken:** `docs/design/redesign-plan.md` § 4 ve § 5 (hâlâ geçerli).
+- **Renk, tipografi, motif:** `docs/brand/chesen-design-system.md`; bu depodaki uygulaması
+  `docs/brand/chesen-dev-uygulama-plani.md`.
+- **Overlay'e dokunan işte:** `.overlay/AGENTS.md` (varsa; git dışı, private).
+
+Yalnızca tarihsel kayıt: `docs/design/antigravity-next.md` (Faz 1 görevi, tamamlandı; yeniden yapma)
+ve `docs/design/mockup/`.
 
 ## Proje tek cümlede
 
